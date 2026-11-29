@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storage Cleaner</title>
+<style>body{margin:0;background:#f3f6fb}</style>
+</head>
+<body>
+<!--APP START-->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, plain-spoken helper for people who don't like tech
+   IDEA: a tidy-up checklist: tap a tile, see what was found, tap one big button
+   PICTURE: the big "you can free" number with a fill bar on each review screen
+   COLOUR and TYPE: one friendly blue, white cards on pale blue-grey, red only for delete; Inter, large
+   LAYOUT: single column max 680px, sticky bottom action button, works inside a Blogger post */
+#sca{--blue:#1a56db;--blue-d:#1442b0;--soft:#eaf1ff;--ink:#111827;--mute:#4b5563;--line:#dde3ee;--bg:#f3f6fb;--red:#c81e1e;--ok:#057a55;
+  max-width:680px;margin:0 auto;font:17px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);border-radius:18px;padding:14px 14px 0;text-align:left;-webkit-text-size-adjust:100%}
+#sca *{box-sizing:border-box;min-width:0}
+#sca h1,#sca h2,#sca h3{font-family:inherit;color:var(--ink);margin:0;line-height:1.15;letter-spacing:-.01em;text-wrap:balance;border:0;padding:0;background:none;text-transform:none}
+#sca h1{font-size:clamp(26px,6vw,34px);font-weight:800;margin:6px 0 6px}
+#sca h2{font-size:21px;font-weight:700;margin:18px 0 10px}
+#sca p{margin:0 0 12px}
+#sca a{color:var(--blue);text-decoration:underline}
+#sca button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#sca [hidden]{display:none!important}
+#sca .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 10px;flex-wrap:wrap}
+#sca .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px}
+#sca .brand svg{width:30px;height:30px}
+#sca .acct{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+#sca .lead{color:var(--mute);font-size:17px}
+#sca .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+#sca .tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;min-height:150px;color:var(--ink);box-shadow:0 1px 2px rgba(17,24,39,.05);transition:transform .15s,box-shadow .15s}
+#sca .tile:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(26,86,219,.12)}
+#sca .tile>div{display:flex;flex-direction:column;gap:4px}
+#sca .tile b{font-size:18px}#sca .tile span{font-size:14.5px;color:var(--mute);line-height:1.35}
+#sca .ico{width:46px;height:46px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none}
+#sca .ico svg{width:26px;height:26px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:380px){#sca .tiles{grid-template-columns:minmax(0,1fr)}#sca .tile{min-height:0;flex-direction:row;align-items:center}}
+#sca .safe{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--mute);margin:12px 0}
+#sca .safe svg{width:22px;height:22px;flex:none;stroke:var(--ok);fill:none;stroke-width:2}
+#sca .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
+#sca .center{text-align:center}
+#sca .back{background:none;border:0;color:var(--blue);font-weight:600;padding:10px 4px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+#sca .cta{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;min-height:56px;border:0;border-radius:14px;background:var(--blue);color:#fff;font-weight:700;font-size:18px;padding:12px 18px}
+#sca .cta:hover{background:var(--blue-d)}
+#sca .cta.red{background:var(--red)}
+#sca .cta:disabled{opacity:.45;cursor:not-allowed}
+#sca .sec{display:flex;width:100%;align-items:center;justify-content:center;min-height:50px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-weight:600;margin-top:10px;padding:10px 16px}
+#sca .gbtn{display:inline-flex;align-items:center;gap:12px;min-height:56px;border:1px solid #c7d0de;border-radius:28px;background:#fff;color:#1f2937;font-weight:600;font-size:17px;padding:10px 26px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#sca .gbtn svg{width:22px;height:22px;stroke:var(--blue);fill:none;stroke-width:2}
+#sca .linkb{background:none;border:0;color:var(--blue);font-weight:600;text-decoration:underline;padding:10px;min-height:44px}
+#sca .small{font-size:14px;color:var(--mute)}
+#sca .opt{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;cursor:pointer;min-height:64px}
+#sca .opt .txt{flex:1;display:flex;flex-direction:column}#sca .opt small{color:var(--mute);font-size:14px;line-height:1.35}
+#sca .sw{position:relative;width:52px;height:30px;flex:none}
+#sca .sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%;z-index:1}
+#sca .sw i{position:absolute;inset:0;border-radius:15px;background:#cbd5e1;transition:background .2s}
+#sca .sw i::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+#sca .sw input:checked+i{background:var(--blue)}#sca .sw input:checked+i::after{transform:translateX(22px)}
+#sca .sw input:focus-visible+i{outline:3px solid #93b4ff;outline-offset:2px}
+#sca details.adv{background:#fff;border:1px solid var(--line);border-radius:14px;margin:12px 0}
+#sca details.adv summary{padding:14px;font-weight:600;cursor:pointer;min-height:50px;list-style-position:inside}
+#sca details.adv>div{padding:0 14px 14px}
+#sca .f{margin:12px 0}#sca .f>span{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+#sca input[type=text],#sca input[type=number],#sca textarea,#sca select{width:100%;font:16px Inter,system-ui,sans-serif;padding:12px;border:1px solid #c7d0de;border-radius:10px;background:#fff;color:var(--ink);margin:0}
+#sca textarea{min-height:76px;resize:vertical}
+#sca .chk{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:16px;cursor:pointer}
+#sca input[type=checkbox]{width:22px;height:22px;accent-color:var(--blue);flex:none;margin:0}
+#sca .hero{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center;margin:12px 0}
+#sca .hero .big{font-size:clamp(44px,12vw,64px);font-weight:800;color:var(--blue);line-height:1.05;letter-spacing:-.02em;white-space:nowrap}
+#sca .bar{height:12px;border-radius:8px;background:var(--soft);overflow:hidden;margin:12px 0 4px}
+#sca .bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:8px;transition:width .35s}
+#sca .quota{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;margin-bottom:6px}
+#sca .quota.full .bar i{background:var(--red)}
+#sca .cat{background:#fff;border:1px solid var(--line);border-radius:16px;margin:10px 0;overflow:hidden}
+#sca .cath{display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer}
+#sca .cath .txt{flex:1;display:flex;flex-direction:column}#sca .cath small{color:var(--mute);font-size:14px}
+#sca .tag{display:inline-block;background:#fff4e5;color:#8a4b00;border-radius:8px;padding:1px 8px;font-size:12.5px;font-weight:600;margin-left:6px;vertical-align:2px}
+#sca .more{width:100%;border:0;border-top:1px solid var(--line);background:#fafbfe;color:var(--blue);font-weight:600;padding:12px;min-height:48px;font-size:15px}
+#sca .rows{border-top:1px solid var(--line)}
+#sca .row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid #eef1f6}
+#sca .row .who{flex:1;overflow:hidden}
+#sca .row .who b{display:block;font-weight:600;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sca .row .who small{display:block;color:var(--mute);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#sca .sz{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:15px;font-weight:600;text-align:right}
+#sca .xb{background:none;border:0;color:var(--blue);font-size:13.5px;font-weight:600;padding:4px 0;min-height:30px;display:block;margin-left:auto}
+#sca .msgs{background:#fafbfe;padding:4px 14px 8px 48px;border-bottom:1px solid #eef1f6}
+#sca .msgs label{display:flex;gap:10px;align-items:center;padding:6px 0;font-size:14px;border-bottom:1px dashed var(--line)}
+#sca .msgs label span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#sca .search{margin:6px 0}
+#sca .dock{position:sticky;bottom:0;background:linear-gradient(rgba(243,246,251,0),var(--bg) 22%);padding:22px 0 14px;margin-top:8px;z-index:3}
+#sca .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;padding:12px 14px;border-top:1px solid var(--line)}
+#sca .th{position:relative;border:3px solid transparent;border-radius:12px;overflow:hidden;background:var(--soft);cursor:pointer;font-size:12px;display:block}
+#sca .th.on{border-color:var(--red)}
+#sca .th img,#sca .th .ph{width:100%;aspect-ratio:1;object-fit:cover;display:block;margin:0;border:0;padding:0;box-shadow:none;max-width:none}
+#sca .th .ph{display:grid;place-items:center;color:var(--mute);font-weight:700}
+#sca .th input{position:absolute;top:6px;left:6px;z-index:1}
+#sca .th .cap{padding:3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff}
+#sca .keep{position:absolute;top:6px;right:6px;background:var(--ok);color:#fff;border-radius:6px;padding:1px 7px;font-weight:700;font-size:12px}
+#sca .grp .small{padding:10px 14px 0}
+#sca .spin{width:54px;height:54px;border-radius:50%;border:5px solid var(--soft);border-top-color:var(--blue);margin:8px auto 14px;animation:scaspin 1s linear infinite}
+@keyframes scaspin{to{transform:rotate(360deg)}}
+#sca .donei{width:76px;height:76px;border-radius:50%;background:#def7ec;display:grid;place-items:center;margin:6px auto 12px}
+#sca .donei svg{width:40px;height:40px;stroke:var(--ok);fill:none;stroke-width:3}
+#sca .steps{margin:8px 0 0;padding-left:22px}#sca .steps li{margin:8px 0}
+#sca .tabs2{display:flex;gap:6px;overflow-x:auto;margin:8px 0}
+#sca .tabs2 button{flex:none;border:1px solid var(--line);background:#fff;border-radius:22px;padding:8px 16px;min-height:44px;font-weight:600;color:var(--ink)}
+#sca .tabs2 button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#sca .modal{position:fixed;inset:0;background:rgba(17,24,39,.55);display:none;align-items:flex-end;justify-content:center;z-index:9999;padding:12px}
+#sca .modal.on{display:flex}
+#sca .modal .card{width:100%;max-width:520px;margin:0;max-height:92vh;overflow:auto}
+@media(min-width:600px){#sca .modal{align-items:center}}
+#sca .choice{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;cursor:pointer}
+#sca .choice:has(input:checked){border-color:var(--blue);background:var(--soft)}
+#sca .choice input{width:22px;height:22px;margin-top:2px;accent-color:var(--blue);flex:none}
+#sca .choice small{display:block;color:var(--mute);font-size:14px}
+#sca .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;z-index:10000;max-width:92vw;display:none;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+#sca .warnbox{background:#fff4e5;border:1px solid #f6d7a8;color:#6b3a00;border-radius:12px;padding:12px 14px;font-size:15px;margin:10px 0}
+#sca .foot{text-align:center;font-size:13px;color:var(--mute);padding:14px 0 18px}
+@media(prefers-reduced-motion:reduce){#sca .spin{animation:none}#sca .tile,#sca .bar i,#sca .sw i,#sca .sw i::after{transition:none}}
+</style>
+
+<div id="sca">
+  <div class="top">
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1a56db"/><path d="M9 21h14M11 21l1.5-9h7L21 21M14 12V8h4v4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="9" r="2" fill="#ffd166"/></svg>Storage Cleaner</div>
+    <div class="acct" id="sca-acct"></div>
+  </div>
+  <div class="quota" id="sca-quota" hidden><div id="sca-qtxt"></div><div class="bar"><i id="sca-qbar"></i></div></div>
+
+  <section data-v="home">
+    <h1>Storage full? Let's free up space.</h1>
+    <p class="lead">Tap what you want to clean. You'll see everything before anything is removed.</p>
+    <div class="tiles">
+      <button class="tile" data-go="gmail"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><b>Gmail</b><span>Spam, big emails, old offers and newsletters</span></div></button>
+      <button class="tile" data-go="drive"><span class="ico"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 9.5 4.25 4.25 0 0 0 7 18Z"/></svg></span><div><b>Google Drive</b><span>Duplicate and very large files</span></div></button>
+      <button class="tile" data-go="files"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></span><div><b>Photos & files</b><span>Duplicate photos, screenshots, big videos</span></div></button>
+      <button class="tile" data-go="tips"><span class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div><b>Phone tips</b><span>iPhone and Android, step by step</span></div></button>
+    </div>
+    <div class="safe"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7.5 7 9 4-1.5 7-5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><div>Everything runs in your own browser. Nothing is uploaded to us, and starred and important emails are never touched.</div></div>
+  </section>
+
+  <section data-v="gmail" hidden><button class="back" data-go="home">← Back</button><h1>Clean Gmail</h1><div class="body"></div></section>
+  <section data-v="drive" hidden><button class="back" data-go="home">← Back</button><h1>Clean Google Drive</h1><div class="body"></div></section>
+  <section data-v="files" hidden><button class="back" data-go="home">← Back</button><h1>Photos & files</h1><div class="body"></div></section>
+  <section data-v="tips" hidden><button class="back" data-go="home">← Back</button><h1>Free up space on your phone</h1><div class="body"></div></section>
+
+  <div class="foot">Storage Cleaner · <a href="#home" data-go="home">Home</a></div>
+
+  <div class="modal" id="sca-modal" role="dialog" aria-modal="true"><div class="card"><h2 id="sca-mt"></h2><p id="sca-mb"></p><div id="sca-mc"></div><button class="cta red" id="sca-my">Confirm</button><button class="sec" id="sca-mn">Cancel</button></div></div>
+  <div class="toast" id="sca-toast" role="status"></div>
+  <input type="file" id="sca-in" accept="image/*,video/*" multiple hidden>
+  <input type="file" id="sca-indir" webkitdirectory multiple hidden>
+</div>
+<!--APP END-->
+<script id="sca-script">
+{
+/* ===== App owner: paste your Google OAuth "Web application" client ID here ===== */
+const CLIENT_ID = '';
+
+const root=document.getElementById('sca');
+const $=(s,r=root)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=b=>{b=+b||0;if(b<1024)return b+' B';const u=['KB','MB','GB','TB'];let i=-1;do{b/=1024;i++}while(b>=1024&&i<3);return (b>=100?b.toFixed(0):b.toFixed(1))+' '+u[i]};
+const plural=(n,w)=>n.toLocaleString()+' '+w+(n===1?'':'s');
+const store={get(k,d){try{const v=localStorage.getItem('sca_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sca_'+k,JSON.stringify(v))}catch(e){}}};
+const toast=t=>{const e=$('#sca-toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',4500)};
+async function pool(items,n,fn,onp){let i=0,d=0;await Promise.all(Array.from({length:Math.min(n,items.length)},async()=>{while(i<items.length){const k=i++;try{await fn(items[k],k)}catch(e){if(e&&e.message==='auth')throw e}d++;onp&&onp(d,items.length)}}))}
+const rng=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const ANDROID=/Android/i.test(navigator.userAgent);
+const MOBILE=IOS||ANDROID;
+const I={check:'<svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>'};
+
+/* ---------- confirm dialog ---------- */
+function ask({title,body,choices,yes='Confirm',note}){return new Promise(res=>{
+  $('#sca-mt').textContent=title;$('#sca-mb').textContent=body||'';
+  $('#sca-mc').innerHTML=(choices||[]).map((c,i)=>`<label class="choice"><input type="radio" name="sca-ch" value="${esc(c.v)}" ${i===0?'checked':''}><div><b>${esc(c.label)}</b><small>${esc(c.desc)}</small></div></label>`).join('')+(note?`<div class="warnbox">${esc(note)}</div>`:'');
+  $('#sca-my').textContent=yes;const m=$('#sca-modal');m.classList.add('on');
+  const done=v=>{m.classList.remove('on');$('#sca-my').onclick=$('#sca-mn').onclick=null;res(v)};
+  $('#sca-my').onclick=()=>{const r=root.querySelector('input[name=sca-ch]:checked');done(r?r.value:true)};$('#sca-mn').onclick=()=>done(false);
+})}
+
+/* ---------- settings ---------- */
+const O=Object.assign({big:10,age:'6m',keep:'',keepw:'',incl:'',custom:'',cap:1500,star:true,imp:true,rules:{},dbig:100,dold:2,ddup:true,dlarge:true,doldon:false,fbig:100,fskip:'',fdup:true,fsim:true,fbigon:true,fshot:true,fwa:true,fdl:true},store.get('opts',{}));
+const save=()=>store.set('opts',O);
+const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+root.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset.o){O[t.dataset.o]=t.type==='checkbox'?t.checked:t.type==='number'?+t.value:t.value;save()}
+  if(t.dataset.rule){O.rules[t.dataset.rule]=t.checked;save()}
+});
+
+/* ---------- Google sign-in ---------- */
+const SC={gmail:'https://www.googleapis.com/auth/gmail.modify',full:'https://mail.google.com/',drive:'https://www.googleapis.com/auth/drive'};
+let token=null,granted=new Set(),email='',demo=false;
+let gisState='idle';
+function loadGis(){if(gisState!=='idle')return;gisState='loading';const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=()=>gisState='ready';s.onerror=()=>gisState='failed';document.head.appendChild(s)}
+loadGis();
+const has=s=>demo||granted.has(s)||(s===SC.gmail&&granted.has(SC.full));
+function signIn(scopes){return new Promise(res=>{
+  if(scopes.every(has)&&(token||demo))return res(true);
+  if(!CLIENT_ID){toast('Google sign-in isn\'t set up on this site yet. Try the sample instead.');return res(false)}
+  if(gisState!=='ready'||!window.google||!google.accounts){toast(gisState==='failed'?'Google sign-in couldn\'t load. Check your internet and refresh.':'Still loading, please tap again in a second.');loadGis();return res(false)}
+  const want=[...new Set([...granted,...scopes])];
+  const tc=google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:want.join(' '),include_granted_scopes:true,
+    callback:async r=>{
+      if(r.error){toast('Sign-in was cancelled.');return res(false)}
+      token=r.access_token;(r.scope||'').split(' ').forEach(s=>s&&granted.add(s));
+      if(!scopes.every(has)){toast('Please tick all the boxes on the Google screen so we can clean for you.');return res(false)}
+      demo=false;
+      if(!email&&has(SC.gmail)){try{email=(await api('https://gmail.googleapis.com/gmail/v1/users/me/profile')).emailAddress}catch(e){}}
+      acct();quota();res(true)},
+    error_callback:e=>{toast(e&&e.type==='popup_failed_to_open'?'Your browser blocked the Google window. Allow pop-ups for this site and try again.':'Sign-in was closed.');res(false)}});
+  tc.requestAccessToken({prompt:token?'':'select_account'});
+})}
+async function api(url,opt={},tries=0){
+  const r=await fetch(url,{...opt,headers:{Authorization:'Bearer '+token,'Content-Type':'application/json',...(opt.headers||{})}});
+  if((r.status===429||r.status>=500)&&tries<5){await new Promise(z=>setTimeout(z,700*2**tries+Math.random()*400));return api(url,opt,tries+1)}
+  if(r.status===401){token=null;granted.clear();acct();toast('Your Google session ended. Please sign in again.');throw new Error('auth')}
+  if(!r.ok)throw new Error('Google said: '+r.status);
+  return r.status===204?{}:r.json().catch(()=>({}));
+}
+function acct(){
+  const a=$('#sca-acct');
+  a.innerHTML=demo?'<span>Sample mode</span><button class="linkb" data-act="signout">Exit</button>':token?`<span>${esc(email||'Signed in')}</span><button class="linkb" data-act="signout">Sign out</button>`:'';
+}
+async function quota(){
+  let q=null;
+  if(demo)q={limit:16106127360,usage:15460000000};
+  else if(token&&has(SC.drive)){try{q=(await api('https://www.googleapis.com/drive/v3/about?fields=storageQuota')).storageQuota}catch(e){}}
+  const b=$('#sca-quota');if(!q||!+q.limit){b.hidden=true;return}
+  const pct=Math.min(100,q.usage/q.limit*100);b.hidden=false;b.classList.toggle('full',pct>90);
+  $('#sca-qtxt').innerHTML=`Your Google storage: <b>${fmt(q.usage)}</b> of ${fmt(q.limit)} used (${pct.toFixed(0)}%)`;$('#sca-qbar').style.width=pct+'%';
+}
+
+/* ---------- router ---------- */
+const VIEWS=['home','gmail','drive','files','tips'];let cur='home';
+function show(v){if(!VIEWS.includes(v))v='home';cur=v;VIEWS.forEach(x=>root.querySelector(`[data-v="${x}"]`).hidden=x!==v);R[v]&&R[v]();}
+function go(v){if(location.hash.slice(1)===v)show(v);else location.hash=v;const y=root.getBoundingClientRect().top+window.scrollY-8;if(window.scrollY>y)window.scrollTo(0,y)}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.includes(h))show(h)});
+root.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);return}
+  const a=e.target.closest('[data-act]');if(a&&A[a.dataset.act]){e.preventDefault();A[a.dataset.act](a)}
+});
+const body=v=>root.querySelector(`[data-v="${v}"] .body`);
+const R={},A={};
+const progHTML=t=>`<div class="card center"><div class="spin"></div><b class="ptxt">${esc(t)}</b><div class="bar"><i class="pbar"></i></div><p class="small">You can keep this page open while it works.</p></div>`;
+const prog=(v,t,f)=>{const b=body(v);const x=b.querySelector('.ptxt'),y=b.querySelector('.pbar');if(x)x.textContent=t;if(y)y.style.width=Math.round((f||0)*100)+'%'};
+const signinHTML=(what,demoAct)=>`<div class="card center"><p style="font-size:18px">Sign in with the Google account that's running out of space.</p>
+  <button class="gbtn" data-act="${what}"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Sign in with Google</button>
+  <p class="small" style="margin-top:14px">Google will ask for permission. We only read sender, subject, date and size. We never see your passwords, and nothing is stored on any server.</p>
+  <button class="linkb" data-act="${demoAct}">Just looking? Try it with sample data</button></div>`;
+A.signout=()=>{try{if(token&&window.google)google.accounts.oauth2.revoke(token,()=>{})}catch(e){}token=null;demo=false;email='';granted.clear();G.stage='choose';D.stage='choose';acct();quota();show(cur);toast('Signed out.')};
+const enterDemo=()=>{demo=true;email='';acct();quota()};
+
+/* ================= GMAIL ================= */
+const RULES=[
+ {id:'spam',name:'Spam',desc:'Junk emails Gmail already caught',q:()=>'in:spam',st:true,on:true},
+ {id:'trash',name:'Emails in Trash',desc:'They still use space until Trash is emptied',q:()=>'in:trash',st:true,on:true,perm:true},
+ {id:'big',name:'Big emails',desc:()=>`Over ${O.big} MB, usually photos and videos`,q:()=>'larger:'+(O.big||10)+'M',on:true,check:true},
+ {id:'promo',name:'Old shopping & offer emails',desc:()=>'From the Promotions tab, older than '+ageTxt(),q:()=>'category:promotions older_than:'+O.age,on:true},
+ {id:'social',name:'Old social media emails',desc:()=>'Facebook, Instagram, LinkedIn and others, older than '+ageTxt(),q:()=>'category:social older_than:'+O.age,on:true},
+ {id:'news',name:'Old newsletters',desc:()=>'Emails with an "unsubscribe" link, older than '+ageTxt(),q:()=>'unsubscribe older_than:'+O.age,on:true},
+ {id:'updates',name:'Old notifications',desc:'Order updates, alerts and receipts over a year old',q:()=>'category:updates older_than:1y',on:false,check:true},
+ {id:'oldatt',name:'Old emails with attachments',desc:'Anything with a file attached, more than 2 years old',q:()=>'has:attachment older_than:2y',on:false,check:true},
+ {id:'incl',name:'Senders you always want cleaned',q:()=>{const l=lines(O.incl);return l.length?'from:('+l.join(' OR ')+')':''},hidden:true,on:true},
+ {id:'custom',name:'Your custom search',q:()=>String(O.custom||'').trim(),hidden:true,on:true}
+];
+const ageTxt=()=>({'3m':'3 months','6m':'6 months','1y':'1 year','2y':'2 years'})[O.age]||O.age;
+const ruleOn=r=>O.rules[r.id]??r.on;
+const G={stage:'choose',cats:[],sel:new Set(),exp:new Set(),sexp:new Set(),more:{},q:''};
+const parseFrom=v=>{const m=/^\s*"?([^"<]*?)"?\s*<([^>]+)>/.exec(v||'');return m?{name:(m[1]||m[2]).trim(),email:m[2].toLowerCase()}:{name:v||'(unknown)',email:String(v||'').toLowerCase()}};
+function gExcl(){const x=[];if(O.star)x.push('-is:starred');if(O.imp)x.push('-is:important');lines(O.keep).forEach(s=>x.push('-from:'+s.replace(/\s/g,'')));lines(O.keepw).forEach(w=>x.push('-"'+w.replace(/"/g,'')+'"'));return x.join(' ')}
+function gProtected(m){const f=(m.email+' '+m.name).toLowerCase(),s=(m.subject||'').toLowerCase();return lines(O.keep).some(k=>f.includes(k.toLowerCase()))||lines(O.keepw).some(k=>s.includes(k.toLowerCase()))||(O.star&&m.starred)||(O.imp&&m.important)}
+
+R.gmail=()=>{const b=body('gmail'),st=G.stage;
+  if(!token&&!demo&&st!=='choose'){G.stage='choose'}
+  if(G.stage==='choose'){
+    b.innerHTML=(!token&&!demo?signinHTML('g-signin','g-demo'):'')+`
+    <h2>What should we clean?</h2>
+    ${RULES.filter(r=>!r.hidden).map(r=>`<label class="opt"><span class="txt"><b>${esc(r.name)}</b><small>${esc(typeof r.desc==='function'?r.desc():r.desc)}</small></span><span class="sw"><input type="checkbox" data-rule="${r.id}" ${ruleOn(r)?'checked':''} aria-label="${esc(r.name)}"><i></i></span></label>`).join('')}
+    <div class="safe"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7.5 7 9 4-1.5 7-5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><div>Starred and important emails are always kept. Next you'll see what was found, so you can untick anything first.</div></div>
+    <details class="adv"><summary>More options</summary><div>
+      <div class="f"><span>"Big email" means larger than (MB)</span><input type="number" min="1" data-o="big" value="${esc(O.big)}"></div>
+      <div class="f"><span>"Old" means older than</span><select data-o="age">${[['3m','3 months'],['6m','6 months'],['1y','1 year'],['2y','2 years']].map(([v,l])=>`<option value="${v}" ${O.age===v?'selected':''}>${l}</option>`).join('')}</select></div>
+      <div class="f"><span>Never delete emails from (one per line)</span><textarea data-o="keep" placeholder="mybank.com&#10;mom@gmail.com">${esc(O.keep)}</textarea></div>
+      <div class="f"><span>Never delete emails containing these words</span><textarea data-o="keepw" placeholder="invoice&#10;tax&#10;ticket">${esc(O.keepw)}</textarea></div>
+      <div class="f"><span>Always clean emails from (one per line)</span><textarea data-o="incl" placeholder="offers@shop.com">${esc(O.incl)}</textarea></div>
+      <div class="f"><span>Custom Gmail search (for experts)</span><input type="text" data-o="custom" value="${esc(O.custom)}" placeholder="from:linkedin.com older_than:1y"></div>
+      <label class="chk"><input type="checkbox" data-o="star" ${O.star?'checked':''}> Keep starred emails</label>
+      <label class="chk"><input type="checkbox" data-o="imp" ${O.imp?'checked':''}> Keep emails Gmail marks important</label>
+      <div class="f"><span>Most emails to check per type</span><input type="number" min="100" step="100" data-o="cap" value="${esc(O.cap)}"></div>
+    </div></details>
+    <div class="dock"><button class="cta" data-act="g-scan">Find emails to clean</button></div>`;
+  } else if(st==='scan'){b.innerHTML=progHTML('Looking through your email…')}
+  else if(st==='review')gReview();
+  else if(st==='done'){const d=G.done;b.innerHTML=`<div class="card center"><div class="donei">${I.check}</div><h2 style="margin-top:0">Done! ${fmt(d.size)} cleaned</h2>
+    <p>${plural(d.n,'email')} ${d.mode==='trash'?'moved to Trash.':'deleted.'}</p>
+    ${d.mode==='trash'?`<div class="warnbox">Gmail keeps Trash for 30 days, and the space frees up after that. To get the space back now, empty Trash.</div><button class="cta" data-act="g-empty">Free the space now (empty Trash)</button>`:''}
+    ${demo?'<p class="small">This was sample data. Nothing real was changed.</p>':''}
+    <button class="sec" data-act="g-again">Clean more emails</button><button class="sec" data-go="drive">Next: clean Google Drive</button></div>`}
+};
+A['g-signin']=async()=>{if(await signIn([SC.gmail]))R.gmail()};
+A['g-demo']=()=>{enterDemo();R.gmail();toast('Sample mode. Tap "Find emails to clean".')};
+A['g-again']=()=>{G.stage='choose';R.gmail()};
+A['g-scan']=async()=>{
+  if(!token&&!demo){if(!await signIn([SC.gmail]))return}
+  const active=RULES.filter(r=>ruleOn(r)&&r.q());
+  if(!active.length){toast('Switch on at least one type of email.');return}
+  G.stage='scan';Object.assign(G,{cats:[],sel:new Set(),exp:new Set(),sexp:new Set(),more:{},q:''});R.gmail();
+  try{
+    if(demo){for(let i=1;i<=10;i++){await new Promise(r=>setTimeout(r,90));prog('gmail','Looking through your email…',i/10)}G.cats=demoGmail(active)}
+    else{
+      const seen=new Set(),ex=gExcl();let ri=0;
+      for(const r of active){
+        ri++;prog('gmail',`Checking: ${r.name}`,ri/active.length*.3);
+        const ids=[];let pt='';
+        do{const u=new URL('https://gmail.googleapis.com/gmail/v1/users/me/messages');u.searchParams.set('q',r.q()+(r.st?' -is:starred':' '+ex));u.searchParams.set('maxResults','500');if(r.st)u.searchParams.set('includeSpamTrash','true');if(pt)u.searchParams.set('pageToken',pt);
+          const j=await api(u.href);(j.messages||[]).forEach(m=>{if(!seen.has(m.id)){seen.add(m.id);ids.push(m.id)}});pt=j.nextPageToken}while(pt&&ids.length<(O.cap||1500));
+        G.cats.push({rule:r,ids:ids.slice(0,O.cap||1500),items:[]});
+      }
+      const all=G.cats.flatMap(c=>c.ids.map(id=>({id,c})));
+      await pool(all,10,async({id,c})=>{
+        const m=await api(`https://gmail.googleapis.com/gmail/v1/users/me/messages/${id}?format=metadata&metadataHeaders=From&metadataHeaders=Subject`);
+        const hd={};(m.payload&&m.payload.headers||[]).forEach(x=>hd[x.name.toLowerCase()]=x.value);
+        const lb=m.labelIds||[];const it={id,...parseFrom(hd.from),subject:hd.subject||'(no subject)',date:+m.internalDate,size:m.sizeEstimate||0,starred:lb.includes('STARRED'),important:lb.includes('IMPORTANT')};
+        if(c.rule.st||!gProtected(it))c.items.push(it);
+      },(d,n)=>prog('gmail',`Reading ${d.toLocaleString()} of ${n.toLocaleString()} emails…`,.3+d/n*.7));
+    }
+    G.cats=G.cats.filter(c=>c.items.length);
+    G.cats.forEach(c=>{c.items.sort((a,b)=>b.size-a.size);c.items.forEach(m=>G.sel.add(m.id))});
+    G.stage='review';
+  }catch(e){G.stage='choose';if(e.message!=='auth')toast('Something went wrong: '+e.message)}
+  R.gmail();
+};
+const senders=items=>{const m=new Map();items.forEach(i=>{let g=m.get(i.email);if(!g)m.set(i.email,g={email:i.email,name:i.name,items:[],size:0});g.items.push(i);g.size+=i.size});return [...m.values()].sort((a,b)=>b.size-a.size)};
+const gVis=m=>!G.q||(m.email+' '+m.name+' '+m.subject).toLowerCase().includes(G.q);
+function gReview(){
+  const b=body('gmail');
+  if(!G.cats.length){b.innerHTML=`<div class="card center"><div class="donei">${I.check}</div><h2 style="margin-top:0">Nothing to clean</h2><p>Your email already looks tidy for these choices. Try switching on more types, or choose a shorter time under "More options".</p><button class="sec" data-act="g-again">Change choices</button></div>`;return}
+  const all=G.cats.flatMap(c=>c.items),sel=all.filter(m=>G.sel.has(m.id)),sz=sel.reduce((a,m)=>a+m.size,0),tot=all.reduce((a,m)=>a+m.size,0);
+  const focus=document.activeElement&&document.activeElement.dataset.gq!=null;
+  b.innerHTML=`<div class="hero"><div class="small">You can free up</div><div class="big">${fmt(sz)}</div><div class="small">${plural(sel.length,'email')} selected out of ${all.length.toLocaleString()}</div><div class="bar"><i style="width:${tot?sz/tot*100:0}%"></i></div></div>
+  <p class="small">Everything below is ticked. Switch off a whole group, or tap <b>See who sent them</b> to untick single senders or emails.</p>
+  <input class="search" type="text" data-gq placeholder="Search a sender or subject" value="${esc(G.q)}">
+  ${G.cats.map((c,ci)=>{const items=c.items.filter(gVis),s=items.filter(m=>G.sel.has(m.id)),cs=s.reduce((a,m)=>a+m.size,0),open=G.exp.has(ci)||!!G.q;
+    if(!items.length)return '';
+    const snd=senders(items),lim=G.more[ci]||25;
+    return `<div class="cat"><label class="cath"><span class="txt"><b>${esc(c.rule.name)}${c.rule.check?'<span class="tag">worth a look</span>':''}</b><small>${plural(s.length,'email')} · ${fmt(cs)}${s.length<items.length?' (some unticked)':''}</small></span><span class="sw"><input type="checkbox" data-gcat="${ci}" ${s.length===items.length?'checked':''} aria-label="Clean all ${esc(c.rule.name)}"><i></i></span></label>
+    ${open?`<div class="rows">${snd.slice(0,lim).map(g=>{const k=ci+'|'+g.email,n=g.items.filter(m=>G.sel.has(m.id)).length;return `<div class="row"><input type="checkbox" data-gsnd="${esc(k)}" ${n===g.items.length?'checked':''} aria-label="Select ${esc(g.name)}"><div class="who"><b>${esc(g.name)}</b><small>${plural(g.items.length,'email')}${n&&n<g.items.length?` · ${n} ticked`:''}</small></div><div><div class="sz">${fmt(g.size)}</div><button class="xb" data-act="g-sexp" data-k="${esc(k)}">${G.sexp.has(k)?'Hide':'Emails'}</button></div></div>
+      ${G.sexp.has(k)?`<div class="msgs">${g.items.slice(0,60).map(m=>`<label><input type="checkbox" data-gmsg="${esc(m.id)}" ${G.sel.has(m.id)?'checked':''}><span>${esc(m.subject)}</span><span class="small">${new Date(m.date).toLocaleDateString()}</span></label>`).join('')}${g.items.length>60?`<p class="small">and ${g.items.length-60} more</p>`:''}</div>`:''}`}).join('')}
+      ${snd.length>lim?`<button class="more" data-act="g-more" data-ci="${ci}">Show more senders (${snd.length-lim} left)</button>`:''}</div>`:''}
+    ${G.q?'':`<button class="more" data-act="g-exp" data-ci="${ci}">${open?'Hide senders':'See who sent them'}</button>`}</div>`}).join('')}
+  <div class="dock"><button class="cta red" data-act="g-clean" ${sel.length?'':'disabled'}>Free up ${fmt(sz)}</button><button class="sec" data-act="g-again">Change choices</button></div>`;
+  if(focus){const s=b.querySelector('[data-gq]');s.focus();s.setSelectionRange(s.value.length,s.value.length)}
+}
+root.addEventListener('input',e=>{if(e.target.dataset.gq!=null){G.q=e.target.value.trim().toLowerCase();clearTimeout(gReview.t);gReview.t=setTimeout(gReview,250)}});
+root.addEventListener('change',e=>{const t=e.target;if(cur!=='gmail'||G.stage!=='review')return;const on=t.checked;
+  if(t.dataset.gcat!=null)G.cats[+t.dataset.gcat].items.filter(gVis).forEach(m=>on?G.sel.add(m.id):G.sel.delete(m.id));
+  else if(t.dataset.gsnd){const k=t.dataset.gsnd,i=k.indexOf('|'),ci=+k.slice(0,i),em=k.slice(i+1);G.cats[ci].items.filter(m=>m.email===em&&gVis(m)).forEach(m=>on?G.sel.add(m.id):G.sel.delete(m.id))}
+  else if(t.dataset.gmsg)on?G.sel.add(t.dataset.gmsg):G.sel.delete(t.dataset.gmsg);
+  else return;gReview()});
+A['g-exp']=el=>{const ci=+el.dataset.ci;G.exp.has(ci)?G.exp.delete(ci):G.exp.add(ci);gReview()};
+A['g-sexp']=el=>{const k=el.dataset.k;G.sexp.has(k)?G.sexp.delete(k):G.sexp.add(k);gReview()};
+A['g-more']=el=>{const ci=+el.dataset.ci;G.more[ci]=(G.more[ci]||25)+50;gReview()};
+A['g-clean']=async()=>{
+  const items=G.cats.flatMap(c=>c.items.map(m=>({...m,inTrash:!!c.rule.perm}))).filter(m=>G.sel.has(m.id));if(!items.length)return;
+  const sz=items.reduce((a,m)=>a+m.size,0),trashItems=items.filter(m=>m.inTrash),rest=items.filter(m=>!m.inTrash);
+  const mode=await ask({title:`Remove ${plural(items.length,'email')}?`,body:`This cleans ${fmt(sz)}.`,yes:'Yes, remove them',
+    choices:rest.length?[{v:'trash',label:'Move to Trash (safest)',desc:'You can get them back for 30 days. The space frees up after that, or when you empty Trash.'},{v:'forever',label:'Delete forever',desc:'Frees the space right away. This can\'t be undone.'}]:null,
+    note:trashItems.length?`${plural(trashItems.length,'email')} already in Trash will be deleted forever.`:''});
+  if(!mode)return;
+  const forever=mode==='forever'||!rest.length;
+  if((forever||trashItems.length)&&!has(SC.full)){toast('Google will ask once more for permission to delete for good.');if(!await signIn([SC.full]))return}
+  G.stage='scan';R.gmail();prog('gmail','Cleaning…',0);
+  const delIds=(forever?items:trashItems).map(m=>m.id),trIds=forever?[]:rest.map(m=>m.id);let done=0;const n=delIds.length+trIds.length;
+  try{
+    for(let i=0;i<delIds.length;i+=1000){const ch=delIds.slice(i,i+1000);if(!demo)await api('https://gmail.googleapis.com/gmail/v1/users/me/messages/batchDelete',{method:'POST',body:JSON.stringify({ids:ch})});else await new Promise(r=>setTimeout(r,300));done+=ch.length;prog('gmail',`Cleaning ${done.toLocaleString()} of ${n.toLocaleString()}…`,done/n)}
+    for(let i=0;i<trIds.length;i+=500){const ch=trIds.slice(i,i+500);
+      if(!demo){try{await api('https://gmail.googleapis.com/gmail/v1/users/me/messages/batchModify',{method:'POST',body:JSON.stringify({ids:ch,addLabelIds:['TRASH'],removeLabelIds:['INBOX']})})}catch(e){if(e.message==='auth')throw e;await pool(ch,8,id=>api(`https://gmail.googleapis.com/gmail/v1/users/me/messages/${id}/trash`,{method:'POST'}))}}
+      else await new Promise(r=>setTimeout(r,300));done+=ch.length;prog('gmail',`Cleaning ${done.toLocaleString()} of ${n.toLocaleString()}…`,done/n)}
+    G.done={n:items.length,size:sz,mode:forever?'forever':'trash'};G.stage='done';quota();
+  }catch(e){G.stage='review';if(e.message!=='auth')toast('Stopped: '+e.message)}
+  R.gmail();
+};
+A['g-empty']=async()=>{
+  if(!await ask({title:'Empty Gmail Trash?',body:'Every email in your Trash is deleted for good, and the space frees up right away.',yes:'Empty Trash'}))return;
+  if(!has(SC.full)&&!await signIn([SC.full]))return;
+  G.stage='scan';R.gmail();prog('gmail','Emptying Trash…',.2);
+  try{let ids=[],pt='';if(!demo){do{const u=new URL('https://gmail.googleapis.com/gmail/v1/users/me/messages');u.searchParams.set('q','in:trash');u.searchParams.set('includeSpamTrash','true');u.searchParams.set('maxResults','500');if(pt)u.searchParams.set('pageToken',pt);const j=await api(u.href);(j.messages||[]).forEach(m=>ids.push(m.id));pt=j.nextPageToken}while(pt&&ids.length<20000);
+      for(let i=0;i<ids.length;i+=1000){await api('https://gmail.googleapis.com/gmail/v1/users/me/messages/batchDelete',{method:'POST',body:JSON.stringify({ids:ids.slice(i,i+1000)})});prog('gmail','Emptying Trash…',.2+.8*Math.min(1,(i+1000)/ids.length))}}
+    G.done={...G.done,mode:'forever'};G.stage='done';toast(demo?'Trash emptied (sample).':`Trash emptied: ${plural(ids.length,'email')} deleted.`);quota();
+  }catch(e){G.stage='done';if(e.message!=='auth')toast('Stopped: '+e.message)}
+  R.gmail();
+};
+function demoGmail(active){
+  const R2=rng(42),day=864e5,now=Date.now();
+  const S={spam:[['Prize Center','win@lucky-prize.biz'],['Crypto Alerts','alerts@coin-boom.io']],trash:[['Old thread','me@example.com']],big:[['Dad','dad@example.com'],['Photo Lab','prints@photolab.example'],['Office','share@company.example']],promo:[['Fashion Store','offers@fashion.example'],['Mega Mart','deals@megamart.example'],['Food Delivery','promo@food.example'],['Shoe Shop','news@shoes.example']],social:[['Work network','notifications@network.example'],['Photo app','no-reply@photos.example'],['Friends app','notify@friends.example']],updates:[['Online store','shipment@store.example'],['Bank alerts','alerts@bank.example']],news:[['Daily Digest','noreply@digest.example'],['Morning News','crew@morning.example'],['Weekly Reads','hello@weekly.example']],oldatt:[['HR team','hr@company.example']],incl:[],custom:[]};
+  const subj=['Your weekly picks','Last chance: 70% off','New login alert','Your order has shipped','You have 3 new notifications','Monthly digest','Photos from the trip','Invoice attached','Weekend sale starts now','Someone viewed your profile'];
+  return active.map(r=>({rule:r,items:(S[r.id]||[]).flatMap(([n,e])=>Array.from({length:3+Math.floor(R2()*(r.id==='big'?6:55))},(_,i)=>({id:r.id+e+i,name:n,email:e,subject:subj[Math.floor(R2()*subj.length)],date:now-day*(30+Math.floor(R2()*900)),size:r.id==='big'||r.id==='oldatt'?(10+R2()*18)*1048576:(20+R2()*180)*1024}))).filter(m=>!gProtected(m))})).filter(c=>c.items.length);
+}
+
+/* ================= DRIVE ================= */
+const D={stage:'choose',cats:[],sel:new Set(),exp:new Set()};
+R.drive=()=>{const b=body('drive'),st=D.stage;const ok=token&&has(SC.drive)||demo;
+  if(st==='choose'){
+    b.innerHTML=`<p class="lead">Gmail, Google Drive and Google Photos share the same storage, so removing big Drive files also makes room for email.</p>
+    ${ok?'':(token?`<div class="card center"><p>Allow access to Google Drive so we can find big and duplicate files.</p><button class="gbtn" data-act="d-signin">Allow Google Drive access</button><br><button class="linkb" data-act="d-demo">Try with sample files</button></div>`:signinHTML('d-signin','d-demo'))}
+    <h2>What should we look for?</h2>
+    <label class="opt"><span class="txt"><b>Duplicate files</b><small>The same file uploaded more than once. We keep the oldest copy.</small></span><span class="sw"><input type="checkbox" data-o="ddup" ${O.ddup?'checked':''} aria-label="Duplicate files"><i></i></span></label>
+    <label class="opt"><span class="txt"><b>Very large files</b><small>Over ${esc(O.dbig)} MB. You choose which to remove.</small></span><span class="sw"><input type="checkbox" data-o="dlarge" ${O.dlarge?'checked':''} aria-label="Large files"><i></i></span></label>
+    <label class="opt"><span class="txt"><b>Old files you haven't opened</b><small>Over 5 MB and unchanged for ${esc(O.dold)} years</small></span><span class="sw"><input type="checkbox" data-o="doldon" ${O.doldon?'checked':''} aria-label="Old files"><i></i></span></label>
+    <details class="adv"><summary>More options</summary><div>
+      <div class="f"><span>"Very large" means over (MB)</span><input type="number" min="1" data-o="dbig" value="${esc(O.dbig)}"></div>
+      <div class="f"><span>"Old" means unchanged for (years)</span><input type="number" min="1" data-o="dold" value="${esc(O.dold)}"></div>
+      <div class="f"><span>Never touch files whose name contains</span><textarea data-o="dkeep" placeholder="passport&#10;contract">${esc(O.dkeep||'')}</textarea></div>
+    </div></details>
+    <div class="card"><b>Google Photos</b><p class="small" style="margin:6px 0 0">Google doesn't let any app delete your photos. Use Google's own <a href="https://one.google.com/storage/management" target="_blank" rel="noopener">storage manager</a>, which shows blurry photos, screenshots and big videos to delete in bulk.</p></div>
+    <div class="dock"><button class="cta" data-act="d-scan">Find files to clean</button></div>`;
+  } else if(st==='scan')b.innerHTML=progHTML('Looking through your Drive…');
+  else if(st==='review')dReview();
+  else if(st==='done'){const d=D.done;b.innerHTML=`<div class="card center"><div class="donei">${I.check}</div><h2 style="margin-top:0">Done! ${fmt(d.size)} cleaned</h2><p>${plural(d.n,'file')} ${d.mode==='trash'?'moved to Drive trash. The space frees up when the trash is emptied, which Google does after 30 days.':'deleted forever.'}</p>
+    ${d.mode==='trash'?'<button class="cta" data-act="d-empty">Free the space now (empty Drive trash)</button>':''}${demo?'<p class="small">This was sample data. Nothing real was changed.</p>':''}
+    <button class="sec" data-act="d-again">Look again</button><button class="sec" data-go="files">Next: photos & files on this device</button></div>`}
+};
+A['d-signin']=async()=>{if(await signIn([SC.drive]))R.drive()};
+A['d-demo']=()=>{enterDemo();R.drive();toast('Sample mode. Tap "Find files to clean".')};
+A['d-again']=()=>{D.stage='choose';R.drive()};
+A['d-scan']=async()=>{
+  if(!demo&&!(token&&has(SC.drive))){if(!await signIn([SC.drive]))return}
+  D.stage='scan';R.drive();let files=[];
+  try{
+    if(demo){const R2=rng(7),now=Date.now();for(let i=1;i<=8;i++){await new Promise(r=>setTimeout(r,80));prog('drive','Looking through your Drive…',i/8)}
+      files=Array.from({length:120},(_,i)=>{const big=R2()<.35,nm=['Trip video','Phone backup','Scanned documents','Presentation','IMG_'+(1000+i),'Voice recording','Project export'][i%7];return{id:'f'+i,name:nm+(i%9===0?' (1)':'')+(big?'.mp4':'.pdf'),size:i%9===0?(i%5+1)*41943040:Math.floor((big?60+R2()*900:1+R2()*20)*1048576),md5Checksum:i%9===0?'dup'+(i%5):'m'+i,modifiedTime:new Date(now-R2()*1600*864e5).toISOString(),createdTime:new Date(now-R2()*1800*864e5).toISOString()}})}
+    else{let pt='';do{const u=new URL('https://www.googleapis.com/drive/v3/files');u.searchParams.set('q',"'me' in owners and trashed=false and mimeType!='application/vnd.google-apps.folder'");u.searchParams.set('orderBy','quotaBytesUsed desc');u.searchParams.set('pageSize','1000');u.searchParams.set('fields','nextPageToken,files(id,name,size,quotaBytesUsed,md5Checksum,modifiedTime,createdTime,webViewLink,thumbnailLink)');if(pt)u.searchParams.set('pageToken',pt);
+      const j=await api(u.href);(j.files||[]).forEach(f=>files.push({...f,size:+(f.quotaBytesUsed||f.size||0)}));pt=j.nextPageToken;prog('drive',`Found ${files.length.toLocaleString()} files…`,Math.min(.95,files.length/6000))}while(pt&&files.length<15000)}
+    const keep=lines(O.dkeep).map(s=>s.toLowerCase());files=files.filter(f=>!keep.some(k=>f.name.toLowerCase().includes(k)));
+    const used=new Set(),cats=[],sel=new Set();
+    if(O.ddup){const m=new Map();files.forEach(f=>{if(f.md5Checksum&&f.size){const k=f.md5Checksum+':'+f.size;if(!m.has(k))m.set(k,[]);m.get(k).push(f)}});const items=[];
+      [...m.values()].filter(g=>g.length>1).forEach(g=>{g.sort((a,b)=>String(a.createdTime).localeCompare(String(b.createdTime)));g.slice(1).forEach(f=>{items.push({...f,note:'Extra copy of "'+g[0].name+'"'});used.add(f.id);sel.add(f.id)})});
+      if(items.length)cats.push({name:'Duplicate files',items})}
+    if(O.dlarge){const lim=(O.dbig||100)*1048576,items=files.filter(f=>f.size>=lim&&!used.has(f.id));items.forEach(f=>used.add(f.id));if(items.length)cats.push({name:'Very large files',items,pick:true})}
+    if(O.doldon){const t=Date.now()-(O.dold||2)*365*864e5,items=files.filter(f=>!used.has(f.id)&&f.size>5242880&&new Date(f.modifiedTime)<t);if(items.length)cats.push({name:'Old files',items,pick:true})}
+    cats.forEach(c=>c.items.sort((a,b)=>b.size-a.size));
+    Object.assign(D,{cats,sel,exp:new Set(cats.map((c,i)=>i)),stage:'review'});
+  }catch(e){D.stage='choose';if(e.message!=='auth')toast('Something went wrong: '+e.message)}
+  R.drive();
+};
+function dReview(){const b=body('drive');
+  if(!D.cats.length){b.innerHTML=`<div class="card center"><div class="donei">${I.check}</div><h2 style="margin-top:0">Nothing to clean</h2><p>No duplicates or very large files were found.</p><button class="sec" data-act="d-again">Change choices</button></div>`;return}
+  const all=D.cats.flatMap(c=>c.items),sel=all.filter(f=>D.sel.has(f.id)),sz=sel.reduce((a,f)=>a+f.size,0);
+  b.innerHTML=`<div class="hero"><div class="small">Selected to free up</div><div class="big">${fmt(sz)}</div><div class="small">${plural(sel.length,'file')} selected</div></div>
+  ${D.cats.map((c,ci)=>{const s=c.items.filter(f=>D.sel.has(f.id));return `<div class="cat"><label class="cath"><span class="txt"><b>${esc(c.name)}</b><small>${plural(c.items.length,'file')} · ${fmt(c.items.reduce((a,f)=>a+f.size,0))}${c.pick?' · tick the ones you don\'t need':''}</small></span><span class="sw"><input type="checkbox" data-dcat="${ci}" ${s.length===c.items.length?'checked':''} aria-label="Select all ${esc(c.name)}"><i></i></span></label>
+    <div class="rows">${c.items.slice(0,150).map(f=>`<label class="row"><input type="checkbox" data-dfile="${esc(f.id)}" ${D.sel.has(f.id)?'checked':''}><div class="who"><b>${esc(f.name)}</b><small>${esc(f.note||'Last changed '+new Date(f.modifiedTime).toLocaleDateString())}</small></div><div class="sz">${fmt(f.size)}</div></label>`).join('')}</div></div>`}).join('')}
+  <div class="dock"><button class="cta red" data-act="d-clean" ${sel.length?'':'disabled'}>Free up ${fmt(sz)}</button><button class="sec" data-act="d-again">Change choices</button></div>`;
+}
+root.addEventListener('change',e=>{const t=e.target;if(cur!=='drive'||D.stage!=='review')return;
+  if(t.dataset.dcat!=null)D.cats[+t.dataset.dcat].items.forEach(f=>t.checked?D.sel.add(f.id):D.sel.delete(f.id));else if(t.dataset.dfile)t.checked?D.sel.add(t.dataset.dfile):D.sel.delete(t.dataset.dfile);else return;
+  const y=window.scrollY;dReview();window.scrollTo(0,y)});
+A['d-clean']=async()=>{
+  const seen=new Set(),items=D.cats.flatMap(c=>c.items).filter(f=>D.sel.has(f.id)&&!seen.has(f.id)&&seen.add(f.id)),sz=items.reduce((a,f)=>a+f.size,0);
+  const mode=await ask({title:`Remove ${plural(items.length,'file')}?`,body:`This cleans ${fmt(sz)}.`,yes:'Yes, remove them',choices:[{v:'trash',label:'Move to Drive trash (safest)',desc:'You can restore them for 30 days.'},{v:'forever',label:'Delete forever',desc:'Frees the space right away. This can\'t be undone.'}]});
+  if(!mode)return;D.stage='scan';R.drive();
+  try{if(!demo)await pool(items,6,f=>mode==='forever'?api(`https://www.googleapis.com/drive/v3/files/${f.id}`,{method:'DELETE'}):api(`https://www.googleapis.com/drive/v3/files/${f.id}`,{method:'PATCH',body:JSON.stringify({trashed:true})}),(d,n)=>prog('drive',`Cleaning ${d} of ${n}…`,d/n));
+    else await new Promise(r=>setTimeout(r,500));
+    D.done={n:items.length,size:sz,mode};D.stage='done';quota()}catch(e){D.stage='review';if(e.message!=='auth')toast('Stopped: '+e.message)}
+  R.drive();
+};
+A['d-empty']=async()=>{if(!await ask({title:'Empty Drive trash?',body:'Everything in your Drive trash is deleted for good, including files you trashed before today.',yes:'Empty trash'}))return;
+  try{if(!demo)await api('https://www.googleapis.com/drive/v3/files/trash',{method:'DELETE'});D.done.mode='forever';toast('Drive trash emptied.');quota();R.drive()}catch(e){if(e.message!=='auth')toast('Failed: '+e.message)}};
+
+/* ================= FILES ================= */
+const V={stage:'start',files:[],cats:[],sel:new Set(),canDelete:false,more:{}};
+const IMG=/\.(jpe?g|png|webp|gif|bmp)$/i,VID=/\.(mp4|mov|m4v|avi|mkv|3gp|webm)$/i;
+const phoneSteps=()=>IOS?`<ol class="steps"><li>Open <b>Photos</b> → <b>Collections</b> → <b>Utilities</b> → <b>Duplicates</b>, then tap <b>Select</b> → <b>Select All</b> → <b>Merge</b>.</li><li>In Photos, open <b>Media Types → Videos</b> and delete long videos you don't need.</li><li>Open <b>Albums → Recently Deleted</b> and tap <b>Delete All</b>. The space only frees up after this.</li></ol>`
+  :`<ol class="steps"><li>Open the <b>Files by Google</b> app and tap <b>Clean</b>.</li><li>Tap <b>Select files</b> on Junk, Duplicate files, Large files and Old screenshots, then <b>Delete</b>.</li><li>In <b>Google Photos</b>, open <b>Collections</b> and empty <b>Bin</b> (also called Trash).</li></ol>`;
+R.files=()=>{const b=body('files');
+  if(V.stage==='start'){
+    b.innerHTML=(MOBILE?`<div class="card"><h2 style="margin-top:0">Fastest way on your ${IOS?'iPhone':'Android phone'}</h2><p class="small">Your phone has a built-in cleaner that can delete in one tap:</p>${phoneSteps()}</div><h2>Or check your photos here</h2><p class="small">Pick photos and videos and we'll point out duplicates, near-identical shots, screenshots and big videos. Your phone browser can't delete them itself, so you'll get a list to remove in your gallery.</p>`
+      :`<p class="lead">Pick a folder, like Downloads, Pictures or Desktop. We'll find duplicates, near-identical photos, screenshots and big files. Nothing is uploaded.</p>`)+`
+    ${!MOBILE&&window.showDirectoryPicker?'<button class="cta" data-act="f-dir">Choose a folder to clean</button>':''}
+    ${MOBILE?'':`<button class="${window.showDirectoryPicker?'sec':'cta'}" data-act="f-pickdir">${window.showDirectoryPicker?'Only scan a folder (no deleting)':'Choose a folder to scan'}</button>`}
+    <button class="${MOBILE?'cta':'sec'}" data-act="f-pick">Pick photos & videos</button>
+    <details class="adv"><summary>What to look for</summary><div>
+      ${[['fdup','Exact duplicates (one copy is always kept)'],['fsim','Photos that look almost the same (the best is kept)'],['fbigon','Large files'],['fshot','Screenshots'],['fwa','WhatsApp & Telegram media'],['fdl','Old downloads (90+ days)']].map(([k,l])=>`<label class="chk"><input type="checkbox" data-o="${k}" ${O[k]?'checked':''}> ${l}</label>`).join('')}
+      <div class="f"><span>"Large" means over (MB)</span><input type="number" min="1" data-o="fbig" value="${esc(O.fbig)}"></div>
+      <div class="f"><span>Skip folders or names containing</span><textarea data-o="fskip" placeholder="Family&#10;Documents">${esc(O.fskip)}</textarea></div>
+    </div></details>`;
+  } else if(V.stage==='scan')b.innerHTML=progHTML('Checking your files…');
+  else if(V.stage==='review')fReview();
+};
+A['f-dir']=async()=>{try{const d=await window.showDirectoryPicker({mode:'readwrite'});V.stage='scan';R.files();const out=[];await walk(d,d.name+'/',out);V.canDelete=true;analyze(out)}catch(e){if(e.name!=='AbortError'){toast('This browser didn\'t allow folder access. Try "Only scan a folder".')}V.stage==='scan'&&(V.stage='start',R.files())}};
+A['f-pickdir']=()=>$('#sca-indir').click();A['f-pick']=()=>$('#sca-in').click();
+A['f-again']=()=>{V.stage='start';R.files()};
+async function walk(dir,path,out){for await(const [name,h] of dir.entries()){if(h.kind==='file'){try{out.push({file:await h.getFile(),path:path+name,parent:dir,name})}catch(e){}}else if(!/^\.|^node_modules$/.test(name))await walk(h,path+name+'/',out);if(out.length%250===0)prog('files',`Found ${out.length.toLocaleString()} files…`,.05)}}
+const fromInput=e=>{const out=[...e.target.files].map(f=>({file:f,path:f.webkitRelativePath||f.name,name:f.name}));e.target.value='';if(!out.length)return;V.canDelete=false;V.stage='scan';R.files();analyze(out)};
+$('#sca-in').addEventListener('change',fromInput);$('#sca-indir').addEventListener('change',fromInput);
+async function fingerprint(f){const C=262144;const a=new Uint8Array(await f.slice(0,C).arrayBuffer()),b=f.size>2*C?new Uint8Array(await f.slice(f.size-C).arrayBuffer()):new Uint8Array(0);const u=new Uint8Array(a.length+b.length);u.set(a);u.set(b,a.length);const h=new Uint8Array(await crypto.subtle.digest('SHA-256',u));return Array.from(h.slice(0,12),x=>x.toString(16).padStart(2,'0')).join('')+':'+f.size}
+const cv=document.createElement('canvas');cv.width=9;cv.height=8;const cx=cv.getContext('2d',{willReadFrequently:true});
+async function dhash(f){const bm=await createImageBitmap(f,{resizeWidth:9,resizeHeight:8,resizeQuality:'low'});cx.drawImage(bm,0,0,9,8);if(bm.close)bm.close();const d=cx.getImageData(0,0,9,8).data;let hi=0,lo=0;for(let y=0;y<8;y++)for(let x=0;x<8;x++){const i=(y*9+x)*4,j=i+4,bit=(d[i]*.3+d[i+1]*.59+d[i+2]*.11)>(d[j]*.3+d[j+1]*.59+d[j+2]*.11)?1:0,k=y*8+x;if(k<32)hi=(hi<<1|bit)>>>0;else lo=(lo<<1|bit)>>>0}return [hi,lo]}
+const pc=n=>{n=n-((n>>>1)&0x55555555);n=(n&0x33333333)+((n>>>2)&0x33333333);return(((n+(n>>>4))&0xF0F0F0F)*0x1010101)>>>24};
+async function analyze(list){
+  const skip=lines(O.fskip).map(s=>s.toLowerCase());
+  list=list.filter(x=>x.file.size>0&&!skip.some(k=>x.path.toLowerCase().includes(k)));list.forEach((x,i)=>x.i=i);
+  Object.assign(V,{files:list,cats:[],sel:new Set(),more:{}});
+  const used=new Set(),cats=[];
+  try{
+  if(O.fdup){const bySize=new Map();list.forEach(x=>{if(!bySize.has(x.file.size))bySize.set(x.file.size,[]);bySize.get(x.file.size).push(x)});
+    const cand=[...bySize.values()].filter(g=>g.length>1).flat(),fp=new Map();
+    await pool(cand,4,async x=>{const k=await fingerprint(x.file);if(!fp.has(k))fp.set(k,[]);fp.get(k).push(x)},(d,n)=>prog('files',`Looking for duplicates: ${d} of ${n}`,.1+d/n*.35));
+    const groups=[...fp.values()].filter(g=>g.length>1).map(g=>{g.sort((a,b)=>a.path.length-b.path.length||a.file.lastModified-b.file.lastModified);g.forEach((x,k)=>{used.add(x.i);if(k)V.sel.add(x.i)});return g});
+    if(groups.length)cats.push({name:'Exact duplicates',groups})}
+  if(O.fsim){const imgs=list.filter(x=>IMG.test(x.name)&&!used.has(x.i)&&x.file.size<40e6).slice(0,4000),hs=new Array(imgs.length);
+    await pool(imgs,4,async(x,k)=>{hs[k]=await dhash(x.file)},(d,n)=>prog('files',`Comparing photos: ${d} of ${n}`,.45+d/n*.45));
+    const P=imgs.map((x,k)=>({x,h:hs[k]})).filter(p=>p.h),par=P.map((_,k)=>k),find=k=>par[k]===k?k:(par[k]=find(par[k]));
+    for(let a=0;a<P.length;a++)for(let c=a+1;c<P.length;c++)if(pc(P[a].h[0]^P[c].h[0])+pc(P[a].h[1]^P[c].h[1])<=5)par[find(c)]=find(a);
+    const m=new Map();P.forEach((p,k)=>{const r=find(k);if(!m.has(r))m.set(r,[]);m.get(r).push(p.x)});
+    const groups=[...m.values()].filter(g=>g.length>1).map(g=>{g.sort((a,b)=>b.file.size-a.file.size);g.forEach((x,k)=>{used.add(x.i);if(k)V.sel.add(x.i)});return g});
+    if(groups.length)cats.push({name:'Photos that look almost the same',groups})}
+  const flat=(name,test,pre)=>{const items=list.filter(x=>!used.has(x.i)&&test(x)).sort((a,b)=>b.file.size-a.file.size);items.forEach(x=>{used.add(x.i);if(pre)V.sel.add(x.i)});if(items.length)cats.push({name,items,pick:!pre})};
+  if(O.fbigon){const lim=(O.fbig||100)*1048576;flat('Large files',x=>x.file.size>=lim,false)}
+  if(O.fshot)flat('Screenshots',x=>/screenshot|screen[ _-]?shot|screen recording/i.test(x.path),true);
+  if(O.fwa)flat('WhatsApp & Telegram media',x=>/whatsapp|telegram/i.test(x.path),false);
+  if(O.fdl){const t=Date.now()-90*864e5;flat('Old downloads',x=>/download/i.test(x.path)&&x.file.lastModified<t,false)}
+  }catch(e){toast('Some files could not be read.')}
+  V.cats=cats;V.stage='review';R.files();
+}
+const urls=new Map();
+const thumb=x=>{if(!IMG.test(x.name))return `<div class="ph">${VID.test(x.name)?'Video':esc((x.name.split('.').pop()||'File').toUpperCase().slice(0,5))}</div>`;if(!urls.has(x.i))urls.set(x.i,URL.createObjectURL(x.file));return `<img loading="lazy" alt="" src="${urls.get(x.i)}">`};
+const tile=(x,keep)=>`<label class="th ${V.sel.has(x.i)?'on':''}" title="${esc(x.path)}"><input type="checkbox" data-vf="${x.i}" ${V.sel.has(x.i)?'checked':''} aria-label="${esc(x.name)}">${keep?'<span class="keep">Keep</span>':''}${thumb(x)}<div class="cap">${esc(x.name)}</div><div class="cap small">${fmt(x.file.size)}</div></label>`;
+function fReview(){const b=body('files');
+  const sel=V.files.filter(x=>V.sel.has(x.i)),sz=sel.reduce((a,x)=>a+x.file.size,0);
+  if(!V.cats.length){b.innerHTML=`<div class="card center"><div class="donei">${I.check}</div><h2 style="margin-top:0">Looks tidy!</h2><p>We checked ${plural(V.files.length,'file')} and found nothing to clean.</p><button class="sec" data-act="f-again">Check other files</button></div>`;return}
+  b.innerHTML=`<div class="hero"><div class="small">Selected to free up</div><div class="big">${fmt(sz)}</div><div class="small">${plural(sel.length,'file')} selected · ${plural(V.files.length,'file')} checked</div></div>
+  <p class="small">Red border means it will be removed. Tap a picture to change it. In duplicate groups, the one marked <b>Keep</b> stays.</p>
+  ${V.cats.map((c,ci)=>{const items=c.groups?c.groups.flat():c.items,cs=items.filter(x=>V.sel.has(x.i)).reduce((a,x)=>a+x.file.size,0),lim=V.more[ci]||(c.groups?30:48);
+    return `<div class="cat"><label class="cath"><span class="txt"><b>${esc(c.name)}</b><small>${c.groups?plural(c.groups.length,'group'):plural(items.length,'file')} · ${fmt(cs)} selected${c.pick?' · tick what you don\'t need':''}</small></span><span class="sw"><input type="checkbox" data-vcat="${ci}" aria-label="Select all" ${(c.groups?c.groups.flatMap(g=>g.slice(1)):c.items).every(x=>V.sel.has(x.i))?'checked':''}><i></i></span></label>
+    ${c.groups?c.groups.slice(0,lim).map(g=>`<div class="grp"><div class="small">${g.length} copies</div><div class="thumbs" style="border:0">${g.map((x,k)=>tile(x,k===0)).join('')}</div></div>`).join(''):`<div class="thumbs">${c.items.slice(0,lim).map(x=>tile(x)).join('')}</div>`}
+    ${(c.groups||c.items).length>lim?`<button class="more" data-act="f-more" data-ci="${ci}">Show more</button>`:''}</div>`}).join('')}
+  ${V.canDelete?'':`<div class="card"><b>How to delete these</b><p class="small" style="margin:6px 0 0">Your browser can only look at these files, not delete them. Copy the list, then remove them in your ${MOBILE?'gallery app':'file manager'}${MOBILE?', or use the quicker built-in cleaner:':'.'}</p>${MOBILE?phoneSteps():''}</div>`}
+  <div class="dock">${V.canDelete?`<button class="cta red" data-act="f-del" ${sel.length?'':'disabled'}>Delete ${plural(sel.length,'file')} (${fmt(sz)})</button>`:`<button class="cta" data-act="f-copy" ${sel.length?'':'disabled'}>Copy list of ${plural(sel.length,'file')}</button>`}<button class="sec" data-act="f-again">Check other files</button></div>`;
+}
+const fSum=()=>{const y=window.scrollY;fReview();window.scrollTo(0,y)};
+root.addEventListener('change',e=>{const t=e.target;if(cur!=='files'||V.stage!=='review')return;
+  if(t.dataset.vf!=null){const i=+t.dataset.vf;t.checked?V.sel.add(i):V.sel.delete(i)}
+  else if(t.dataset.vcat!=null){const c=V.cats[+t.dataset.vcat];(c.groups?c.groups.flatMap(g=>g.slice(1)):c.items).forEach(x=>t.checked?V.sel.add(x.i):V.sel.delete(x.i))}else return;fSum()});
+A['f-more']=el=>{const ci=+el.dataset.ci;V.more[ci]=(V.more[ci]||48)+96;fSum()};
+A['f-copy']=async()=>{const s=V.files.filter(x=>V.sel.has(x.i)).map(x=>x.path+'  ('+fmt(x.file.size)+')').join('\n');try{await navigator.clipboard.writeText(s);toast('List copied. Paste it in Notes to keep it handy.')}catch(e){toast('Your browser blocked copying.')}};
+A['f-del']=async()=>{const s=V.files.filter(x=>V.sel.has(x.i)),sz=s.reduce((a,x)=>a+x.file.size,0);
+  if(!await ask({title:`Delete ${plural(s.length,'file')}?`,body:`This frees ${fmt(sz)}. The files are deleted for good and don't go to the Recycle Bin.`,yes:'Yes, delete them'}))return;
+  V.stage='scan';R.files();let ok=0,bad=0;
+  await pool(s,4,async x=>{try{await x.parent.removeEntry(x.name);ok++;x.gone=true;V.sel.delete(x.i)}catch(e){bad++}},(d,n)=>prog('files',`Deleting ${d} of ${n}…`,d/n));
+  V.files=V.files.filter(x=>!x.gone);V.cats.forEach(c=>{if(c.groups)c.groups=c.groups.map(g=>g.filter(x=>!x.gone)).filter(g=>g.length>1);else c.items=c.items.filter(x=>!x.gone)});V.cats=V.cats.filter(c=>(c.groups||c.items).length);
+  V.stage='review';R.files();toast(`Deleted ${plural(ok,'file')}${bad?`. ${bad} couldn't be deleted.`:'.'}`)};
+
+/* ================= TIPS ================= */
+const TIPS={
+ iphone:['iPhone',`<ol class="steps"><li><b>Settings → General → iPhone Storage.</b> Turn on <b>Offload Unused Apps</b>, then check the biggest apps in the list.</li><li><b>Photos → Collections → Utilities → Duplicates.</b> Tap Select → Select All → Merge.</li><li><b>Photos → Media Types → Videos.</b> Delete long videos you don't need.</li><li><b>Photos → Recently Deleted → Delete All.</b> Space only frees up after this.</li><li><b>Settings → Messages → Keep Messages → 1 Year.</b></li><li><b>WhatsApp → Settings → Storage and Data → Manage Storage.</b> Clear "Larger than 5 MB" and "Forwarded many times".</li></ol>`],
+ android:['Android',`<ol class="steps"><li>Open <b>Files by Google → Clean</b>. Clear junk, duplicates, large files and old screenshots.</li><li><b>Google Photos → Collections → Utilities → Free up space</b> removes photos that are already backed up.</li><li><b>Settings → Storage → Apps.</b> Open big apps and tap <b>Clear cache</b>.</li><li>Samsung: <b>Settings → Battery and device care → Storage</b> shows duplicates and large files.</li><li><b>WhatsApp → Settings → Storage and data → Manage storage.</b></li></ol>`],
+ google:['Google account',`<ol class="steps"><li>See what's using your 15 GB at <a href="https://one.google.com/storage" target="_blank" rel="noopener">one.google.com/storage</a>.</li><li>Use the <b>Gmail</b> and <b>Google Drive</b> cleaners in this app.</li><li>For Google Photos, use Google's <a href="https://one.google.com/storage/management" target="_blank" rel="noopener">storage manager</a> to delete blurry photos, screenshots and big videos.</li><li>Empty Gmail Trash and Spam, and Drive trash. They all count toward your storage.</li></ol>`],
+ pc:['Computer',`<ol class="steps"><li>Windows: <b>Settings → System → Storage → Cleanup recommendations</b>, and turn on <b>Storage Sense</b>.</li><li>Mac: <b>System Settings → General → Storage</b>, then review the recommendations.</li><li>Use <b>Photos & files</b> in this app on your Downloads and Pictures folders.</li></ol>`]};
+let tipOn=IOS?'iphone':ANDROID?'android':'google';
+R.tips=()=>{body('tips').innerHTML=`<div class="tabs2">${Object.entries(TIPS).map(([k,[l]])=>`<button data-act="tip" data-k="${k}" aria-pressed="${k===tipOn}">${l}</button>`).join('')}</div><div class="card">${TIPS[tipOn][1]}</div>`};
+A.tip=el=>{tipOn=el.dataset.k;R.tips()};
+
+/* start */
+acct();show(VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home');
+}
+</script>
+</body>
+</html>
