@@ -246,7 +246,10 @@ async function api(url,opt={},tries=0){
   const r=await fetch(url,{...opt,headers:{Authorization:'Bearer '+token,'Content-Type':'application/json',...(opt.headers||{})}});
   if((r.status===429||r.status>=500)&&tries<5){await new Promise(z=>setTimeout(z,700*2**tries+Math.random()*400));return api(url,opt,tries+1)}
   if(r.status===401){token=null;granted.clear();acct();toast('Your Google session ended. Please sign in again.');throw new Error('auth')}
-  if(!r.ok)throw new Error('Google said: '+r.status);
+  if(!r.ok){let j={};try{j=await r.clone().json()}catch(e){}const er=j.error||{},why=((er.errors||[])[0]||{}).reason||'',msg=er.message||'';
+    if((r.status===403||r.status===400)&&/rate ?limit|quota|too many|concurrent|backend/i.test(why+' '+msg)&&tries<7){await new Promise(z=>setTimeout(z,1000*2**Math.min(tries,4)+Math.random()*800));return api(url,opt,tries+1)}
+    if(r.status===403&&/insufficient|scope|permission/i.test(why+' '+msg)){toast('Google needs one more permission. Please sign in again and tick every box.');token=null;granted.clear();acct()}
+    throw new Error((msg||'Google said: '+r.status)+(why?' ('+why+')':''))}
   return r.status===204?{}:r.json().catch(()=>({}));
 }
 function acct(){
@@ -349,7 +352,7 @@ A['g-scan']=async()=>{
         G.cats.push({rule:r,ids:ids.slice(0,O.cap||1500),items:[]});
       }
       const all=G.cats.flatMap(c=>c.ids.map(id=>({id,c})));
-      await pool(all,10,async({id,c})=>{
+      await pool(all,5,async({id,c})=>{
         const m=await api(`https://gmail.googleapis.com/gmail/v1/users/me/messages/${id}?format=metadata&metadataHeaders=From&metadataHeaders=Subject`);
         const hd={};(m.payload&&m.payload.headers||[]).forEach(x=>hd[x.name.toLowerCase()]=x.value);
         const lb=m.labelIds||[];const it={id,...parseFrom(hd.from),subject:hd.subject||'(no subject)',date:+m.internalDate,size:m.sizeEstimate||0,starred:lb.includes('STARRED'),important:lb.includes('IMPORTANT')};
@@ -732,7 +735,7 @@ A['u-scan']=async()=>{
       const ids=[];let pt='';
       do{const u=new URL('https://gmail.googleapis.com/gmail/v1/users/me/messages');u.searchParams.set('q',`newer_than:${U.months}m (unsubscribe OR category:promotions OR category:social OR category:updates OR category:forums)`);u.searchParams.set('maxResults','500');if(pt)u.searchParams.set('pageToken',pt);
         const j=await api(u.href);(j.messages||[]).forEach(m=>ids.push(m.id));pt=j.nextPageToken;prog('unsub',`Found ${ids.length.toLocaleString()} emails…`,Math.min(.15,ids.length/20000))}while(pt&&ids.length<3000);
-      await pool(ids,10,async id=>{const m=await api(`https://gmail.googleapis.com/gmail/v1/users/me/messages/${id}?format=metadata&metadataHeaders=From&metadataHeaders=List-Unsubscribe&metadataHeaders=List-Unsubscribe-Post`);
+      await pool(ids,5,async id=>{const m=await api(`https://gmail.googleapis.com/gmail/v1/users/me/messages/${id}?format=metadata&metadataHeaders=From&metadataHeaders=List-Unsubscribe&metadataHeaders=List-Unsubscribe-Post`);
         const hd={};(m.payload&&m.payload.headers||[]).forEach(x=>hd[x.name.toLowerCase()]=x.value);
         addMsg(hd.from,hd['list-unsubscribe'],hd['list-unsubscribe-post'],(m.labelIds||[]).includes('UNREAD'),m.sizeEstimate||0,id)},
         (d,n)=>prog('unsub',`Reading ${d.toLocaleString()} of ${n.toLocaleString()} emails…`,.15+d/n*.85));
