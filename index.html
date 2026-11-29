@@ -40,8 +40,9 @@
 #sca label.row{cursor:pointer}#sca label.row input{width:22px;height:22px;flex:none;accent-color:var(--blue)}
 #sca .row .who small+small{margin-top:1px}
 #sca .row.urow .who b,#sca .row.urow .who small{white-space:normal;overflow:visible}
+#sca .phbox{padding:4px 14px 14px;border-bottom:1px solid #eef1f6}#sca .opt2{display:block;width:100%;text-align:left;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;color:var(--ink)}#sca .opt2 b{display:block;font-size:15.5px}#sca .opt2 small{display:block;color:var(--mute);font-size:13.5px}#sca .opt2.last a{display:inline-block;margin-top:6px;font-weight:600;font-size:14px}
 #sca .tag.gray{background:#eef1f6;color:var(--mute)}
-#sca .way{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;background:#def7ec;color:#03543f}#sca .way.w8{background:#e1effe;color:#1e429f}#sca .way.w13{background:#fff4e5;color:#8a4b00}
+#sca .way{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;background:#def7ec;color:#03543f}#sca .way.w8{background:#e1effe;color:#1e429f}#sca .way.w5{background:#fde8e8;color:#9b1c1c}
 #sca .earn{margin:14px 0 4px}#sca .earnh{font-weight:700;margin:0 2px 6px}
 #sca .partner{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;text-decoration:none;color:var(--ink)}
 #sca .partner .pi{font-size:26px;flex:none}#sca .partner .pt{flex:1}#sca .partner .pt b{display:block;font-size:15.5px}#sca .partner .pt small{display:block;color:var(--mute);font-size:13.5px;line-height:1.35}
@@ -637,7 +638,12 @@ R.storage=()=>{const b=body('storage');
     ${pct>90?`<div class="warnbox">Almost full. When it's full, Gmail stops receiving new emails and Photos stops backing up. Start with the biggest part below.</div>`:''}
     <div class="cat">
       <div class="srow"><span class="dot" style="background:${C.mp}"></span><div class="who"><b>Gmail + Google Photos</b><small>Google reports these two together</small></div><div class="sz">${fmt(mp)}</div></div>
-      <div class="sact"><button class="sec" data-go="gmail">Clean Gmail</button><button class="sec" data-go="unsub">Stop newsletters</button><a class="sec" href="https://photos.google.com/quotamanagement" target="_blank" rel="noopener">Clean Photos in Google ›</a></div>
+      <div class="sact"><button class="sec" data-go="gmail">Clean Gmail</button><button class="sec" data-go="unsub">Stop newsletters</button><button class="sec" data-act="s-photos">${S.ph?'Hide photo options':'Clean photos & videos'}</button></div>
+      ${S.ph?`<div class="phbox"><p class="small">Photos and videos hide in a few places. Clean them right here:</p>
+        <button class="opt2" data-act="s-ph-gmail"><b>📎 Photos & videos sent by email</b><small>Big email attachments, usually the biggest win</small></button>
+        <button class="opt2" data-go="drive"><b>☁️ Photos & videos in Google Drive</b><small>Duplicates and very large files</small></button>
+        <button class="opt2" data-go="files"><b>📱 Photos on this phone or computer</b><small>Duplicates, screenshots, big videos</small></button>
+        <div class="opt2 last"><b>🖼️ Inside the Google Photos app</b><small>Google only lets its own app delete these. In Google Photos, open <strong>Manage storage</strong> to remove blurry photos, screenshots and large videos.</small><a href="https://photos.google.com/quotamanagement" target="_blank" rel="noopener">Open Google Photos storage ›</a></div></div>`:''}
       <div class="srow"><span class="dot" style="background:${C.drv}"></span><div class="who"><b>Google Drive files</b><small>Documents, uploads, backups</small></div><div class="sz">${fmt(drv)}</div></div>
       <div class="sact"><button class="sec" data-go="drive">Clean Drive</button></div>
       <div class="srow"><span class="dot" style="background:${C.dtr}"></span><div class="who"><b>Drive Trash</b><small>Deleted files still use space for 30 days</small></div><div class="sz">${fmt(dtr)}</div></div>
@@ -648,6 +654,8 @@ R.storage=()=>{const b=body('storage');
     ${earnHTML()}
     <button class="sec" data-act="s-load">Refresh</button>`;
 };
+A['s-photos']=()=>{S.ph=!S.ph;R.storage()};
+A['s-ph-gmail']=()=>{O.rules=Object.assign({},O.rules);RULES.forEach(r=>{if(!r.hidden)O.rules[r.id]=r.id==='big'||r.id==='oldatt'});save();G.stage='choose';go('gmail');toast('Big emails and old attachments are switched on. Tap "Find emails to clean".')};
 A['s-signin']=async()=>{if(await signIn([SC.drive]))A['s-load']()};
 A['s-demo']=()=>{enterDemo();A['s-load']()};
 A['s-load']=async()=>{S.stage='scan';R.storage();
@@ -661,9 +669,10 @@ A['s-dtrash']=async()=>{
     toast('Drive Trash emptied.');if(!demo)A['s-load']();else R.storage()}catch(e){if(e.message!=='auth')toast('Stopped: '+e.message)}};
 
 /* ================= UNSUBSCRIBE ================= */
-const U={stage:'choose',list:[],sel:new Set(),q:'',trash:true,done:null,months:'6'};
+SC.settings='https://www.googleapis.com/auth/gmail.settings.basic';
+const U={stage:'choose',list:[],sel:new Set(),q:'',trash:true,block:true,done:null,months:'6'};
 const parseLU=v=>{const o={};(String(v||'').match(/<[^>]+>/g)||[]).forEach(x=>{x=x.slice(1,-1).trim();if(/^mailto:/i.test(x)&&!o.mail)o.mail=x;else if(/^https:\/\//i.test(x)&&!o.web)o.web=x;else if(/^http:\/\//i.test(x)&&!o.web)o.web=x});return o};
-const uWay=s=>s.oneclick?'1-tap':s.mail?'by email':s.web?'opens website':'';
+const uWay=s=>s.oneclick?'1-tap':s.mail?'by email':'block';
 const uVis=s=>!U.q||(s.name+' '+s.email).toLowerCase().includes(U.q);
 R.unsub=()=>{const b=body('unsub');
   if(!token&&!demo&&U.stage!=='choose')U.stage='choose';
@@ -673,11 +682,13 @@ R.unsub=()=>{const b=body('unsub');
     <div class="safe"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7.5 7 9 4-1.5 7-5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><div>Nothing happens until you choose. You'll see every sender first and can untick any you want to keep.</div></div>
     <div class="dock"><button class="cta" data-act="u-scan">Find newsletters</button></div>`;return}
   if(U.stage==='scan'){b.innerHTML=progHTML('Finding newsletters…');return}
-  if(U.stage==='done'){const d=U.done;b.innerHTML=`<div class="card center"><div class="donei">${I.check}</div><h2 style="margin-top:0">Unsubscribed from ${plural(d.ok,'sender')}</h2>
+  if(U.stage==='done'){const d=U.done;b.innerHTML=`<div class="card center"><div class="donei">${I.check}</div><h2 style="margin-top:0">${plural(d.ok+d.onlyBlocked,'sender')} stopped</h2>
+    ${d.ok?`<p>Unsubscribed from ${plural(d.ok,'sender')}.</p>`:''}
+    ${d.blocked?`<p>${plural(d.blocked,'sender')} blocked. Anything new from them goes straight to Trash.</p>`:''}
     ${d.mail?`<p class="small">${plural(d.mail,'request')} sent by email. Senders can take a few days to stop.</p>`:''}
     ${d.trashed?`<p>${plural(d.trashed,'old email')} moved to Trash.</p>`:''}
     ${demo?'<p class="small">This was sample data. Nothing real was changed.</p>':''}</div>
-    ${d.web.length?`<div class="card"><h2 style="margin-top:0">${plural(d.web.length,'sender')} need one more tap</h2><p class="small">These senders only allow unsubscribing on their website. Tap each one and press their unsubscribe button.</p>${d.web.map(s=>`<a class="sec" href="${esc(s.web)}" target="_blank" rel="noopener nofollow">${esc(s.name)} ›</a>`).join('')}</div>`:''}
+    ${d.web.length?`<div class="warnbox">${plural(d.web.length,'sender')} couldn't be stopped automatically: ${d.web.map(s=>esc(s.name)).join(', ')}. Try again and allow the "manage filters" permission so we can block them.</div>`:''}
     ${earnHTML()}
     <button class="sec" data-act="u-again">Find more newsletters</button><button class="sec" data-go="gmail">Next: clean Gmail</button>`;return}
   const all=U.list,vis=all.filter(uVis),sel=all.filter(s=>U.sel.has(s.email)),rec=all.filter(s=>s.rec).length,tsz=sel.reduce((a,s)=>a+s.size,0),tn=sel.reduce((a,s)=>a+s.ids.length,0);
@@ -687,8 +698,9 @@ R.unsub=()=>{const b=body('unsub');
     <p class="small">Untick anyone you want to keep hearing from.</p>
     <input class="search" type="text" data-uq placeholder="Search a sender" value="${esc(U.q)}">
     <div class="ubar"><button class="xb" data-act="u-all">Select all</button><button class="xb" data-act="u-none">Select none</button></div>
-    <div class="cat">${vis.map(s=>`<label class="row urow"><input type="checkbox" data-usnd="${esc(s.email)}" ${U.sel.has(s.email)?'checked':''}><div class="who"><b>${esc(s.name)}${s.rec?'<span class="tag">rarely opened</span>':''}${s.before?'<span class="tag gray">asked before</span>':''}</b><small>${esc(s.email)}</small><small>${plural(s.ids.length,'email')} · ${s.unread?Math.round(s.unread/s.ids.length*100):0}% unopened · ${fmt(s.size)}</small></div><span class="way w${uWay(s).length}">${uWay(s)}</span></label>`).join('')}</div>
+    <div class="cat">${vis.map(s=>`<label class="row urow"><input type="checkbox" data-usnd="${esc(s.email)}" ${U.sel.has(s.email)?'checked':''}><div class="who"><b>${esc(s.name)}${s.rec?'<span class="tag">rarely opened</span>':''}${s.before?'<span class="tag gray">asked before</span>':''}</b><small>${esc(s.email)}</small><small>${plural(s.ids.length,'email')} · ${s.unread?Math.round(s.unread/s.ids.length*100):0}% unopened · ${fmt(s.size)}</small></div><span class="way ${s.oneclick?"":s.mail?"w8":"w5"}">${uWay(s)}</span></label>`).join('')}</div>
     <label class="chk"><input type="checkbox" data-uo="trash" ${U.trash?'checked':''}> Also move their emails to Trash (${plural(tn,'email')}, ${fmt(tsz)})</label>
+    <label class="chk"><input type="checkbox" data-uo="block" ${U.block?'checked':''}> Block them too: any future email from them goes straight to Trash, even if a sender ignores the unsubscribe</label>
     <div class="dock"><button class="cta red" data-act="u-run" ${sel.length?'':'disabled'}>Unsubscribe from ${plural(sel.length,'sender')}</button><button class="sec" data-act="u-again">Start over</button></div>`;
   if(focus){const x=b.querySelector('[data-uq]');x.focus();x.setSelectionRange(x.value.length,x.value.length)}
 };
@@ -696,6 +708,7 @@ root.addEventListener('input',e=>{if(e.target.dataset.uq!=null){U.q=e.target.val
 root.addEventListener('change',e=>{const t=e.target;if(cur!=='unsub')return;
   if(t.dataset.uo==='months'){U.months=t.value;return}
   if(t.dataset.uo==='trash'){U.trash=t.checked;R.unsub();return}
+  if(t.dataset.uo==='block'){U.block=t.checked;return}
   if(t.dataset.usnd!=null){t.checked?U.sel.add(t.dataset.usnd):U.sel.delete(t.dataset.usnd);R.unsub()}});
 A['u-signin']=async()=>{if(await signIn([SC.gmail]))R.unsub()};
 A['u-demo']=()=>{enterDemo();R.unsub();toast('Sample mode. Tap "Find newsletters".')};
@@ -737,22 +750,29 @@ A['u-run']=async()=>{
   const list=U.list.filter(s=>U.sel.has(s.email));if(!list.length)return;
   const nMail=list.filter(s=>!s.oneclick&&s.mail).length,nWeb=list.filter(s=>!s.oneclick&&!s.mail).length,tn=list.reduce((a,s)=>a+s.ids.length,0);
   const ok=await ask({title:`Unsubscribe from ${plural(list.length,'sender')}?`,
-    body:(nMail?`For ${plural(nMail,'sender')}, we'll send a short "unsubscribe" email from your Gmail, which is how they ask for it. `:'')+(nWeb?`${plural(nWeb,'sender')} need you to tap a link on their site afterwards. `:'')+(U.trash?`Their ${plural(tn,'email')} will also move to Trash, where you can get them back for 30 days.`:''),
+    body:(nMail?`For ${plural(nMail,'sender')}, we'll send a short "unsubscribe" email from your Gmail, which is how they ask for it. `:'')+(nWeb?`${plural(nWeb,'sender')} only allow unsubscribing on their website, so we'll block them instead. `:'')+(U.block?'Future emails from all of them will go straight to Trash. ':'')+(U.trash?`Their ${plural(tn,'email')} will also move to Trash, where you can get them back for 30 days.`:''),
     yes:'Yes, unsubscribe'});
   if(!ok)return;
+  let canBlock=demo||has(SC.settings);
+  if(!canBlock&&(U.block||nWeb)){toast('Google will ask once for permission to block senders.');canBlock=await signIn([SC.settings])}
   U.stage='scan';R.unsub();prog('unsub','Unsubscribing…',0);
-  const res={ok:0,mail:0,web:[],trashed:0},log=store.get('unsubbed',{});let d=0;
+  const res={ok:0,mail:0,web:[],trashed:0,blocked:0,onlyBlocked:0},log=store.get('unsubbed',{});let d=0;
   try{
     await pool(list,4,async s=>{let done=false;
-      if(demo){await new Promise(r=>setTimeout(r,150));done=s.oneclick||!!s.mail;if(!done)res.web.push(s);else if(!s.oneclick)res.mail++}
+      if(demo){await new Promise(r=>setTimeout(r,150));done=s.oneclick||!!s.mail;if(done&&!s.oneclick)res.mail++}
       else{
         if(s.oneclick){try{await fetch(s.web,{method:'POST',mode:'no-cors',body:new URLSearchParams({'List-Unsubscribe':'One-Click'})});done=true}catch(e){}}
         if(!done&&s.mail){try{const to=decodeURIComponent(s.mail.slice(7).split('?')[0]);const sub=new URLSearchParams(s.mail.split('?')[1]||'').get('subject')||'Unsubscribe';
           const raw=`To: ${to}\r\nSubject: ${sub}\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\nPlease unsubscribe me from this mailing list.\r\n`;
           await api('https://gmail.googleapis.com/gmail/v1/users/me/messages/send',{method:'POST',body:JSON.stringify({raw:b64u(raw)})});done=true;res.mail++}catch(e){if(e.message==='auth')throw e}}
-        if(!done&&s.web&&/^https?:/i.test(s.web))res.web.push(s);
       }
-      if(done){res.ok++;log[s.email]=Date.now()}
+      let blocked=false;
+      if(canBlock&&(U.block||!done)){
+        if(demo){blocked=true}
+        else{try{await api('https://gmail.googleapis.com/gmail/v1/users/me/settings/filters',{method:'POST',body:JSON.stringify({criteria:{from:s.email},action:{addLabelIds:['TRASH'],removeLabelIds:['INBOX']}})});blocked=true}
+          catch(e){if(e.message==='auth')throw e;if(/400|409/.test(e.message))blocked=true}}
+        if(blocked)res.blocked++}
+      if(done){res.ok++;log[s.email]=Date.now()}else if(blocked){res.onlyBlocked++;log[s.email]=Date.now()}else res.web.push(s);
     },(x,n)=>prog('unsub',`Unsubscribing ${x} of ${n}…`,x/n*(U.trash?.6:1)));
     if(U.trash){const ids=list.flatMap(s=>s.ids);
       for(let i=0;i<ids.length;i+=500){const ch=ids.slice(i,i+500);if(!demo)await api('https://gmail.googleapis.com/gmail/v1/users/me/messages/batchModify',{method:'POST',body:JSON.stringify({ids:ch,addLabelIds:['TRASH'],removeLabelIds:['INBOX']})});else await new Promise(r=>setTimeout(r,200));
