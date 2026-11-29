@@ -306,9 +306,9 @@ function gExcl(){const x=[];if(O.star)x.push('-is:starred');if(O.imp)x.push('-is
 function gProtected(m){const f=(m.email+' '+m.name).toLowerCase(),s=(m.subject||'').toLowerCase();return lines(O.keep).some(k=>f.includes(k.toLowerCase()))||lines(O.keepw).some(k=>s.includes(k.toLowerCase()))||(O.star&&m.starred)||(O.imp&&m.important)}
 
 R.gmail=()=>{const b=body('gmail'),st=G.stage;
-  if(!token&&!demo&&st!=='choose'){G.stage='choose'}
+  const gOK=demo||(token&&has(SC.gmail));if(!gOK&&st!=='choose'){G.stage='choose'}
   if(G.stage==='choose'){
-    b.innerHTML=(!token&&!demo?signinHTML('g-signin','g-demo'):'')+`
+    b.innerHTML=(!gOK?signinHTML('g-signin','g-demo'):'')+`
     <h2>What should we clean?</h2>
     ${RULES.filter(r=>!r.hidden).map(r=>`<label class="opt"><span class="txt"><b>${esc(r.name)}</b><small>${esc(typeof r.desc==='function'?r.desc():r.desc)}</small></span><span class="sw"><input type="checkbox" data-rule="${r.id}" ${ruleOn(r)?'checked':''} aria-label="${esc(r.name)}"><i></i></span></label>`).join('')}
     <div class="safe"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7.5 7 9 4-1.5 7-5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><div>Starred and important emails are always kept. Next you'll see what was found, so you can untick anything first.</div></div>
@@ -336,7 +336,7 @@ A['g-signin']=async()=>{if(await signIn([SC.gmail]))R.gmail()};
 A['g-demo']=()=>{enterDemo();R.gmail();toast('Sample mode. Tap "Find emails to clean".')};
 A['g-again']=()=>{G.stage='choose';R.gmail()};
 A['g-scan']=async()=>{
-  if(!token&&!demo){if(!await signIn([SC.gmail]))return}
+  if(!demo&&!(token&&has(SC.gmail))){if(!await signIn([SC.gmail]))return}
   const active=RULES.filter(r=>ruleOn(r)&&r.q());
   if(!active.length){toast('Switch on at least one type of email.');return}
   G.stage='scan';Object.assign(G,{cats:[],sel:new Set(),exp:new Set(),sexp:new Set(),more:{},q:''});R.gmail();
@@ -628,7 +628,7 @@ A.share=async()=>{const url=location.href.split('#')[0];
 /* ================= STORAGE OVERVIEW ================= */
 const S={stage:'choose',q:null};
 R.storage=()=>{const b=body('storage');
-  if(!token&&!demo){S.stage='choose'}
+  if(!demo&&!(token&&has(SC.drive))){S.stage='choose'}
   if(S.stage==='choose'&&(token&&has(SC.drive)||demo)){A['s-load']();return}
   if(S.stage==='choose'){b.innerHTML=`<p>See what's filling your Google storage, Gmail, Drive and Photos, in one place. Then clean each part with one tap.</p>`+signinHTML('s-signin','s-demo');return}
   if(S.stage==='scan'){b.innerHTML=progHTML('Checking your Google storage…');return}
@@ -678,9 +678,9 @@ const parseLU=v=>{const o={};(String(v||'').match(/<[^>]+>/g)||[]).forEach(x=>{x
 const uWay=s=>s.oneclick?'1-tap':s.mail?'by email':'block';
 const uVis=s=>!U.q||(s.name+' '+s.email).toLowerCase().includes(U.q);
 R.unsub=()=>{const b=body('unsub');
-  if(!token&&!demo&&U.stage!=='choose')U.stage='choose';
+  const uOK=demo||(token&&has(SC.gmail));if(!uOK&&U.stage!=='choose')U.stage='choose';
   if(U.stage==='choose'){b.innerHTML=`<p>We find shops, apps and newsletters that keep emailing you, show which ones you never open, and unsubscribe you from the ones you pick, all at once.</p>
-    ${!token&&!demo?signinHTML('u-signin','u-demo'):''}
+    ${!uOK?signinHTML('u-signin','u-demo'):''}
     <div class="f"><span>Look at emails from the last</span><select data-uo="months">${[['3','3 months'],['6','6 months'],['12','1 year']].map(([v,l])=>`<option value="${v}" ${U.months===v?'selected':''}>${l}</option>`).join('')}</select></div>
     <div class="safe"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7.5 7 9 4-1.5 7-5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><div>Nothing happens until you choose. You'll see every sender first and can untick any you want to keep.</div></div>
     <div class="dock"><button class="cta" data-act="u-scan">Find newsletters</button></div>`;return}
@@ -719,7 +719,7 @@ A['u-again']=()=>{U.stage='choose';R.unsub()};
 A['u-all']=()=>{U.list.filter(uVis).forEach(s=>U.sel.add(s.email));R.unsub()};
 A['u-none']=()=>{U.list.filter(uVis).forEach(s=>U.sel.delete(s.email));R.unsub()};
 A['u-scan']=async()=>{
-  if(!token&&!demo){if(!await signIn([SC.gmail]))return}
+  if(!demo&&!(token&&has(SC.gmail))){if(!await signIn([SC.gmail]))return}
   U.stage='scan';U.list=[];U.sel=new Set();U.q='';R.unsub();
   const before=store.get('unsubbed',{});
   try{
