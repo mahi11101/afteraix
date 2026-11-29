@@ -25,6 +25,29 @@
 #sca a{color:var(--blue);text-decoration:underline}
 #sca button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #sca [hidden]{display:none!important}
+#sca .wide{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:linear-gradient(135deg,#1a56db,#6d28d9);color:#fff;border:0;border-radius:18px;padding:16px;margin:16px 0 0;box-shadow:0 8px 22px rgba(26,86,219,.25)}
+#sca .wide .ico{background:rgba(255,255,255,.18);width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+#sca .wide .ico svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2}
+#sca .wide b{display:block;font-size:18px}#sca .wide span{font-size:14.5px;opacity:.9}#sca .wide>div{flex:1}#sca .wide .arr{font-size:28px;opacity:.9}
+#sca .tile.span2{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center}
+#sca .quota[data-go]{cursor:pointer}#sca .quota[data-go]:after{content:"See what's using it ›";display:block;color:var(--blue);font-weight:600;font-size:14px;margin-top:6px}
+#sca .segbar{display:flex;height:16px;border-radius:10px;background:#e7ebf3;overflow:hidden;margin-top:12px}#sca .segbar i{display:block;height:100%}
+#sca .srow{display:flex;align-items:center;gap:12px;padding:14px 14px 6px}#sca .srow .who{flex:1;overflow:hidden}#sca .srow .who b{display:block}#sca .srow .who small{color:var(--mute);font-size:13.5px}
+#sca .srow .sz{font-weight:800;font-size:18px;white-space:nowrap}#sca .dot{width:14px;height:14px;border-radius:5px;flex:none}
+#sca .sact{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 14px;border-bottom:1px solid #eef1f6}#sca .sact .sec{width:auto;flex:1 1 140px;margin-top:4px;min-height:44px;font-size:15px;text-decoration:none}
+#sca a.sec{text-decoration:none;color:var(--ink)}
+#sca .ubar{display:flex;gap:16px;justify-content:flex-end}#sca .ubar .xb{margin:0}
+#sca label.row{cursor:pointer}#sca label.row input{width:22px;height:22px;flex:none;accent-color:var(--blue)}
+#sca .row .who small+small{margin-top:1px}
+#sca .row.urow .who b,#sca .row.urow .who small{white-space:normal;overflow:visible}
+#sca .tag.gray{background:#eef1f6;color:var(--mute)}
+#sca .way{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap;background:#def7ec;color:#03543f}#sca .way.w8{background:#e1effe;color:#1e429f}#sca .way.w13{background:#fff4e5;color:#8a4b00}
+#sca .earn{margin:14px 0 4px}#sca .earnh{font-weight:700;margin:0 2px 6px}
+#sca .partner{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:8px 0;text-decoration:none;color:var(--ink)}
+#sca .partner .pi{font-size:26px;flex:none}#sca .partner .pt{flex:1}#sca .partner .pt b{display:block;font-size:15.5px}#sca .partner .pt small{display:block;color:var(--mute);font-size:13.5px;line-height:1.35}
+#sca .partner .pc{color:var(--blue);font-weight:700;font-size:14px;white-space:nowrap}#sca .disc{margin:4px 2px 0;font-size:12.5px}
+#sca .adbox{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:8px 10px;margin:12px 0;min-height:60px}
+
 #sca .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 10px;flex-wrap:wrap}
 #sca .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px}
 #sca .brand svg{width:30px;height:30px}
@@ -127,16 +150,18 @@
     <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1a56db"/><path d="M9 21h14M11 21l1.5-9h7L21 21M14 12V8h4v4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="9" r="2" fill="#ffd166"/></svg>Storage Cleaner</div>
     <div class="acct" id="sca-acct"></div>
   </div>
-  <div class="quota" id="sca-quota" hidden><div id="sca-qtxt"></div><div class="bar"><i id="sca-qbar"></i></div></div>
+  <div class="quota" id="sca-quota" data-go="storage" role="button" tabindex="0" title="See what is using your storage" hidden><div id="sca-qtxt"></div><div class="bar"><i id="sca-qbar"></i></div></div>
 
   <section data-v="home">
     <h1>Storage full? Let's free up space.</h1>
     <p class="lead">Tap what you want to clean. You'll see everything before anything is removed.</p>
+    <button class="wide" data-go="storage"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9v9Z"/><path d="M12 3a9 9 0 0 1 9 9h-9"/></svg></span><div><b>What's filling my Google storage?</b><span>See Gmail, Drive and Photos in one place</span></div><span class="arr">›</span></button>
     <div class="tiles">
       <button class="tile" data-go="gmail"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><b>Gmail</b><span>Spam, big emails, old offers and newsletters</span></div></button>
+      <button class="tile" data-go="unsub"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/><path d="M4 20 20 4"/></svg></span><div><b>Stop newsletters</b><span>Unsubscribe from many senders at once</span></div></button>
       <button class="tile" data-go="drive"><span class="ico"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 9.5 4.25 4.25 0 0 0 7 18Z"/></svg></span><div><b>Google Drive</b><span>Duplicate and very large files</span></div></button>
       <button class="tile" data-go="files"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></span><div><b>Photos & files</b><span>Duplicate photos, screenshots, big videos</span></div></button>
-      <button class="tile" data-go="tips"><span class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div><b>Phone tips</b><span>iPhone and Android, step by step</span></div></button>
+      <button class="tile span2" data-go="tips"><span class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div><b>Phone tips</b><span>iPhone and Android, step by step</span></div></button>
     </div>
     <div class="safe"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7.5 7 9 4-1.5 7-5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><div>Everything runs in your own browser. Nothing is uploaded to us, and starred and important emails are never touched.</div></div>
   </section>
@@ -144,6 +169,8 @@
   <section data-v="gmail" hidden><button class="back" data-go="home">← Back</button><h1>Clean Gmail</h1><div class="body"></div></section>
   <section data-v="drive" hidden><button class="back" data-go="home">← Back</button><h1>Clean Google Drive</h1><div class="body"></div></section>
   <section data-v="files" hidden><button class="back" data-go="home">← Back</button><h1>Photos & files</h1><div class="body"></div></section>
+  <section data-v="storage" hidden><button class="back" data-go="home">← Back</button><h1>Your Google storage</h1><div class="body"></div></section>
+  <section data-v="unsub" hidden><button class="back" data-go="home">← Back</button><h1>Stop unwanted emails</h1><div class="body"></div></section>
   <section data-v="tips" hidden><button class="back" data-go="home">← Back</button><h1>Free up space on your phone</h1><div class="body"></div></section>
 
   <div class="foot">Storage Cleaner · <a href="#home" data-go="home">Home</a></div>
@@ -235,7 +262,7 @@ async function quota(){
 }
 
 /* ---------- router ---------- */
-const VIEWS=['home','gmail','drive','files','tips'];let cur='home';
+const VIEWS=['home','gmail','drive','files','tips','storage','unsub'];let cur='home';
 function show(v){if(!VIEWS.includes(v))v='home';cur=v;VIEWS.forEach(x=>root.querySelector(`[data-v="${x}"]`).hidden=x!==v);R[v]&&R[v]();}
 function go(v){if(location.hash.slice(1)===v)show(v);else location.hash=v;const y=root.getBoundingClientRect().top+window.scrollY-8;if(window.scrollY>y)window.scrollTo(0,y)}
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.includes(h))show(h)});
@@ -299,7 +326,7 @@ R.gmail=()=>{const b=body('gmail'),st=G.stage;
     <p>${plural(d.n,'email')} ${d.mode==='trash'?'moved to Trash.':'deleted.'}</p>
     ${d.mode==='trash'?`<div class="warnbox">Gmail keeps Trash for 30 days, and the space frees up after that. To get the space back now, empty Trash.</div><button class="cta" data-act="g-empty">Free the space now (empty Trash)</button>`:''}
     ${demo?'<p class="small">This was sample data. Nothing real was changed.</p>':''}
-    <button class="sec" data-act="g-again">Clean more emails</button><button class="sec" data-go="drive">Next: clean Google Drive</button></div>`}
+    ${earnHTML()}<button class="sec" data-act="g-again">Clean more emails</button><button class="sec" data-go="drive">Next: clean Google Drive</button></div>`}
 };
 A['g-signin']=async()=>{if(await signIn([SC.gmail]))R.gmail()};
 A['g-demo']=()=>{enterDemo();R.gmail();toast('Sample mode. Tap "Find emails to clean".')};
@@ -422,7 +449,7 @@ R.drive=()=>{const b=body('drive'),st=D.stage;const ok=token&&has(SC.drive)||dem
   else if(st==='review')dReview();
   else if(st==='done'){const d=D.done;b.innerHTML=`<div class="card center"><div class="donei">${I.check}</div><h2 style="margin-top:0">Done! ${fmt(d.size)} cleaned</h2><p>${plural(d.n,'file')} ${d.mode==='trash'?'moved to Drive trash. The space frees up when the trash is emptied, which Google does after 30 days.':'deleted forever.'}</p>
     ${d.mode==='trash'?'<button class="cta" data-act="d-empty">Free the space now (empty Drive trash)</button>':''}${demo?'<p class="small">This was sample data. Nothing real was changed.</p>':''}
-    <button class="sec" data-act="d-again">Look again</button><button class="sec" data-go="files">Next: photos & files on this device</button></div>`}
+    ${earnHTML()}<button class="sec" data-act="d-again">Look again</button><button class="sec" data-go="files">Next: photos & files on this device</button></div>`}
 };
 A['d-signin']=async()=>{if(await signIn([SC.drive]))R.drive()};
 A['d-demo']=()=>{enterDemo();R.drive();toast('Sample mode. Tap "Find files to clean".')};
@@ -564,9 +591,183 @@ let tipOn=IOS?'iphone':ANDROID?'android':'google';
 R.tips=()=>{body('tips').innerHTML=`<div class="tabs2">${Object.entries(TIPS).map(([k,[l]])=>`<button data-act="tip" data-k="${k}" aria-pressed="${k===tipOn}">${l}</button>`).join('')}</div><div class="card">${TIPS[tipOn][1]}</div>`};
 A.tip=el=>{tipOn=el.dataset.k;R.tips()};
 
+/* ================= EARN (free for users) =================
+   Fill in only what you have. Empty entries stay hidden.
+   Every user sees the same offers. Nothing here ever looks at anyone's email or files. */
+const EARN={
+  partners:[
+    {icon:'☁️',title:'Keep your photos safe for life',text:'Cloud storage with a one-time payment option, so you never run out again.',cta:'See the offer',url:''},
+    {icon:'💾',title:'Back up to a pen drive or SSD',text:'Copy old photos and videos to a small drive and keep them off your phone.',cta:'See drives',url:''},
+    {icon:'➕',title:'Need more Google storage?',text:'Google One plans add space to Gmail, Drive and Photos together.',cta:'See plans',url:''}
+  ],
+  adClient:'',   // AdSense publisher ID, like ca-pub-1234567890 (needs your own domain to be approved)
+  adSlot:'',     // AdSense ad unit ID
+  share:'I just freed up space on my Google account and phone with this free cleaner:'
+};
+const earnHTML=()=>{
+  const p=EARN.partners.filter(x=>x.url);
+  let h='';
+  if(p.length)h+=`<div class="earn"><div class="small earnh">Helpful next steps</div>${p.map(x=>`<a class="partner" href="${esc(x.url)}" target="_blank" rel="sponsored noopener"><span class="pi">${x.icon}</span><span class="pt"><b>${esc(x.title)}</b><small>${esc(x.text)}</small></span><span class="pc">${esc(x.cta)} ›</span></a>`).join('')}<div class="small disc">Partner links. We may earn a small fee, at no cost to you. Your emails and files are never used for this.</div></div>`;
+  if(EARN.adClient&&EARN.adSlot)h+=`<div class="adbox"><div class="small">Advertisement</div><ins class="adsbygoogle" style="display:block" data-ad-client="${esc(EARN.adClient)}" data-ad-slot="${esc(EARN.adSlot)}" data-ad-format="auto" data-full-width-responsive="true"></ins></div>`;
+  h+=`<button class="sec" data-act="share">💌 Tell a friend about this free cleaner</button>`;
+  return h;
+};
+let adLoaded=false;
+function fillAds(){if(!EARN.adClient||!EARN.adSlot)return;
+  if(!adLoaded){adLoaded=true;const s=document.createElement('script');s.async=true;s.crossOrigin='anonymous';s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+encodeURIComponent(EARN.adClient);document.head.appendChild(s)}
+  root.querySelectorAll('ins.adsbygoogle:not([data-done])').forEach(i=>{i.dataset.done=1;try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}})}
+new MutationObserver(()=>{if(root.querySelector('ins.adsbygoogle:not([data-done])'))fillAds()}).observe(root,{childList:true,subtree:true});
+A.share=async()=>{const url=location.href.split('#')[0];
+  try{if(navigator.share){await navigator.share({title:'Storage Cleaner',text:EARN.share,url});return}}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(EARN.share+' '+url);toast('Link copied. Paste it to a friend!')}catch(e){toast(url)}};
+
+/* ================= STORAGE OVERVIEW ================= */
+const S={stage:'choose',q:null};
+R.storage=()=>{const b=body('storage');
+  if(!token&&!demo){S.stage='choose'}
+  if(S.stage==='choose'&&(token&&has(SC.drive)||demo)){A['s-load']();return}
+  if(S.stage==='choose'){b.innerHTML=`<p>See what's filling your Google storage, Gmail, Drive and Photos, in one place. Then clean each part with one tap.</p>`+signinHTML('s-signin','s-demo');return}
+  if(S.stage==='scan'){b.innerHTML=progHTML('Checking your Google storage…');return}
+  const q=S.q,lim=+q.limit||0,use=+q.usage||0,drv=Math.max(0,(+q.usageInDrive||0)-(+q.usageInDriveTrash||0)),dtr=+q.usageInDriveTrash||0,mp=Math.max(0,use-drv-dtr),free=Math.max(0,lim-use),pct=lim?use/lim*100:0;
+  const seg=(v,c)=>lim&&v?`<i style="width:${Math.max(.6,v/lim*100)}%;background:${c}"></i>`:'';
+  const C={mp:'#7c3aed',drv:'#1a56db',dtr:'#f59e0b'};
+  b.innerHTML=`<div class="hero"><div class="small">Your Google storage</div><div class="big" style="color:${pct>90?'var(--red)':'var(--blue)'}">${pct.toFixed(0)}% full</div>
+    <div class="small">${fmt(use)} used of ${lim?fmt(lim):'unlimited'}${lim?` · ${fmt(free)} free`:''}</div>
+    <div class="segbar">${seg(mp,C.mp)}${seg(drv,C.drv)}${seg(dtr,C.dtr)}</div></div>
+    ${pct>90?`<div class="warnbox">Almost full. When it's full, Gmail stops receiving new emails and Photos stops backing up. Start with the biggest part below.</div>`:''}
+    <div class="cat">
+      <div class="srow"><span class="dot" style="background:${C.mp}"></span><div class="who"><b>Gmail + Google Photos</b><small>Google reports these two together</small></div><div class="sz">${fmt(mp)}</div></div>
+      <div class="sact"><button class="sec" data-go="gmail">Clean Gmail</button><button class="sec" data-go="unsub">Stop newsletters</button><a class="sec" href="https://photos.google.com/quotamanagement" target="_blank" rel="noopener">Clean Photos in Google ›</a></div>
+      <div class="srow"><span class="dot" style="background:${C.drv}"></span><div class="who"><b>Google Drive files</b><small>Documents, uploads, backups</small></div><div class="sz">${fmt(drv)}</div></div>
+      <div class="sact"><button class="sec" data-go="drive">Clean Drive</button></div>
+      <div class="srow"><span class="dot" style="background:${C.dtr}"></span><div class="who"><b>Drive Trash</b><small>Deleted files still use space for 30 days</small></div><div class="sz">${fmt(dtr)}</div></div>
+      ${dtr?`<div class="sact"><button class="sec" data-act="s-dtrash">Empty Drive Trash now</button></div>`:''}
+    </div>
+    <p class="small">Want the exact Gmail and Photos split? Google shows it on <a href="https://one.google.com/storage" target="_blank" rel="noopener">one.google.com/storage</a>. Apps can't look inside Google Photos anymore, so Photos cleanup happens in Google's own tool.</p>
+    ${demo?'<p class="small">This is sample data.</p>':''}
+    ${earnHTML()}
+    <button class="sec" data-act="s-load">Refresh</button>`;
+};
+A['s-signin']=async()=>{if(await signIn([SC.drive]))A['s-load']()};
+A['s-demo']=()=>{enterDemo();A['s-load']()};
+A['s-load']=async()=>{S.stage='scan';R.storage();
+  try{if(demo){for(let i=1;i<=6;i++){await new Promise(r=>setTimeout(r,120));prog('storage','Checking your Google storage…',i/6)}S.q={limit:16106127360,usage:15460000000,usageInDrive:4100000000,usageInDriveTrash:620000000}}
+    else{prog('storage','Checking your Google storage…',.4);S.q=(await api('https://www.googleapis.com/drive/v3/about?fields=storageQuota')).storageQuota}
+    S.stage='show'}catch(e){S.stage='choose';if(e.message!=='auth')toast('Something went wrong: '+e.message)}
+  R.storage();quota()};
+A['s-dtrash']=async()=>{
+  if(!await ask({title:'Empty Drive Trash?',body:'Every file in your Drive Trash is deleted for good, and the space frees up right away.',yes:'Empty Drive Trash'}))return;
+  try{if(!demo)await api('https://www.googleapis.com/drive/v3/files/trash',{method:'DELETE'});else S.q={...S.q,usage:S.q.usage-S.q.usageInDriveTrash,usageInDrive:S.q.usageInDrive-S.q.usageInDriveTrash,usageInDriveTrash:0};
+    toast('Drive Trash emptied.');if(!demo)A['s-load']();else R.storage()}catch(e){if(e.message!=='auth')toast('Stopped: '+e.message)}};
+
+/* ================= UNSUBSCRIBE ================= */
+const U={stage:'choose',list:[],sel:new Set(),q:'',trash:true,done:null,months:'6'};
+const parseLU=v=>{const o={};(String(v||'').match(/<[^>]+>/g)||[]).forEach(x=>{x=x.slice(1,-1).trim();if(/^mailto:/i.test(x)&&!o.mail)o.mail=x;else if(/^https:\/\//i.test(x)&&!o.web)o.web=x;else if(/^http:\/\//i.test(x)&&!o.web)o.web=x});return o};
+const uWay=s=>s.oneclick?'1-tap':s.mail?'by email':s.web?'opens website':'';
+const uVis=s=>!U.q||(s.name+' '+s.email).toLowerCase().includes(U.q);
+R.unsub=()=>{const b=body('unsub');
+  if(!token&&!demo&&U.stage!=='choose')U.stage='choose';
+  if(U.stage==='choose'){b.innerHTML=`<p>We find shops, apps and newsletters that keep emailing you, show which ones you never open, and unsubscribe you from the ones you pick, all at once.</p>
+    ${!token&&!demo?signinHTML('u-signin','u-demo'):''}
+    <div class="f"><span>Look at emails from the last</span><select data-uo="months">${[['3','3 months'],['6','6 months'],['12','1 year']].map(([v,l])=>`<option value="${v}" ${U.months===v?'selected':''}>${l}</option>`).join('')}</select></div>
+    <div class="safe"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4 3 7.5 7 9 4-1.5 7-5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><div>Nothing happens until you choose. You'll see every sender first and can untick any you want to keep.</div></div>
+    <div class="dock"><button class="cta" data-act="u-scan">Find newsletters</button></div>`;return}
+  if(U.stage==='scan'){b.innerHTML=progHTML('Finding newsletters…');return}
+  if(U.stage==='done'){const d=U.done;b.innerHTML=`<div class="card center"><div class="donei">${I.check}</div><h2 style="margin-top:0">Unsubscribed from ${plural(d.ok,'sender')}</h2>
+    ${d.mail?`<p class="small">${plural(d.mail,'request')} sent by email. Senders can take a few days to stop.</p>`:''}
+    ${d.trashed?`<p>${plural(d.trashed,'old email')} moved to Trash.</p>`:''}
+    ${demo?'<p class="small">This was sample data. Nothing real was changed.</p>':''}</div>
+    ${d.web.length?`<div class="card"><h2 style="margin-top:0">${plural(d.web.length,'sender')} need one more tap</h2><p class="small">These senders only allow unsubscribing on their website. Tap each one and press their unsubscribe button.</p>${d.web.map(s=>`<a class="sec" href="${esc(s.web)}" target="_blank" rel="noopener nofollow">${esc(s.name)} ›</a>`).join('')}</div>`:''}
+    ${earnHTML()}
+    <button class="sec" data-act="u-again">Find more newsletters</button><button class="sec" data-go="gmail">Next: clean Gmail</button>`;return}
+  const all=U.list,vis=all.filter(uVis),sel=all.filter(s=>U.sel.has(s.email)),rec=all.filter(s=>s.rec).length,tsz=sel.reduce((a,s)=>a+s.size,0),tn=sel.reduce((a,s)=>a+s.ids.length,0);
+  if(!all.length){b.innerHTML=`<div class="card center"><div class="donei">${I.check}</div><h2 style="margin-top:0">No newsletters found</h2><p>Nobody with an unsubscribe link emailed you in this time. Try a longer time.</p><button class="sec" data-act="u-again">Change time</button></div>`;return}
+  const focus=document.activeElement&&document.activeElement.dataset.uq!=null;
+  b.innerHTML=`<div class="hero"><div class="small">${plural(all.length,'sender')} keep emailing you</div><div class="big">${sel.length}</div><div class="small">selected to unsubscribe · ${rec} you rarely open are already ticked</div></div>
+    <p class="small">Untick anyone you want to keep hearing from.</p>
+    <input class="search" type="text" data-uq placeholder="Search a sender" value="${esc(U.q)}">
+    <div class="ubar"><button class="xb" data-act="u-all">Select all</button><button class="xb" data-act="u-none">Select none</button></div>
+    <div class="cat">${vis.map(s=>`<label class="row urow"><input type="checkbox" data-usnd="${esc(s.email)}" ${U.sel.has(s.email)?'checked':''}><div class="who"><b>${esc(s.name)}${s.rec?'<span class="tag">rarely opened</span>':''}${s.before?'<span class="tag gray">asked before</span>':''}</b><small>${esc(s.email)}</small><small>${plural(s.ids.length,'email')} · ${s.unread?Math.round(s.unread/s.ids.length*100):0}% unopened · ${fmt(s.size)}</small></div><span class="way w${uWay(s).length}">${uWay(s)}</span></label>`).join('')}</div>
+    <label class="chk"><input type="checkbox" data-uo="trash" ${U.trash?'checked':''}> Also move their emails to Trash (${plural(tn,'email')}, ${fmt(tsz)})</label>
+    <div class="dock"><button class="cta red" data-act="u-run" ${sel.length?'':'disabled'}>Unsubscribe from ${plural(sel.length,'sender')}</button><button class="sec" data-act="u-again">Start over</button></div>`;
+  if(focus){const x=b.querySelector('[data-uq]');x.focus();x.setSelectionRange(x.value.length,x.value.length)}
+};
+root.addEventListener('input',e=>{if(e.target.dataset.uq!=null){U.q=e.target.value.trim().toLowerCase();clearTimeout(R.unsub.t);R.unsub.t=setTimeout(R.unsub,250)}});
+root.addEventListener('change',e=>{const t=e.target;if(cur!=='unsub')return;
+  if(t.dataset.uo==='months'){U.months=t.value;return}
+  if(t.dataset.uo==='trash'){U.trash=t.checked;R.unsub();return}
+  if(t.dataset.usnd!=null){t.checked?U.sel.add(t.dataset.usnd):U.sel.delete(t.dataset.usnd);R.unsub()}});
+A['u-signin']=async()=>{if(await signIn([SC.gmail]))R.unsub()};
+A['u-demo']=()=>{enterDemo();R.unsub();toast('Sample mode. Tap "Find newsletters".')};
+A['u-again']=()=>{U.stage='choose';R.unsub()};
+A['u-all']=()=>{U.list.filter(uVis).forEach(s=>U.sel.add(s.email));R.unsub()};
+A['u-none']=()=>{U.list.filter(uVis).forEach(s=>U.sel.delete(s.email));R.unsub()};
+A['u-scan']=async()=>{
+  if(!token&&!demo){if(!await signIn([SC.gmail]))return}
+  U.stage='scan';U.list=[];U.sel=new Set();U.q='';R.unsub();
+  const before=store.get('unsubbed',{});
+  try{
+    const map=new Map();
+    const addMsg=(f,lu,lup,unread,size,id)=>{const p=parseFrom(f);if(!p.email)return;let s=map.get(p.email);
+      if(!s)map.set(p.email,s={email:p.email,name:p.name,ids:[],unread:0,size:0,lu:false});
+      s.ids.push(id);s.size+=size;if(unread)s.unread++;
+      if(lu&&!s.lu){const o=parseLU(lu);s.lu=true;s.mail=o.mail;s.web=o.web;s.oneclick=!!(o.web&&/^https:/i.test(o.web)&&/one-click/i.test(lup||''))}};
+    if(demo){const R2=rng(9),N=[['Fashion Store','offers@fashion.example'],['Mega Mart','deals@megamart.example'],['Food Delivery','promo@food.example'],['Travel Deals','hello@travel.example'],['Daily News','digest@news.example'],['Shoe Shop','news@shoes.example'],['Course Platform','learn@courses.example'],['Bank offers','offers@bank.example'],['Game Studio','play@games.example'],['Music App','weekly@music.example'],['Job Alerts','alerts@jobs.example'],['Gadget Blog','hi@gadgets.example']];
+      for(let i=1;i<=8;i++){await new Promise(r=>setTimeout(r,110));prog('unsub','Finding newsletters…',i/8)}
+      N.forEach(([n,e],k)=>{const c=3+Math.floor(R2()*40),ur=k%4===3?.1:.6+R2()*.4;for(let j=0;j<c;j++)addMsg(`${n} <${e}>`,j?'':(k%3===0?`<https://${e.split('@')[1]}/u>`:k%3===1?`<mailto:unsub@${e.split('@')[1]}>, <https://${e.split('@')[1]}/u>`:`<https://${e.split('@')[1]}/u>`),k%3===0?'List-Unsubscribe=One-Click':'',R2()<ur,20000+R2()*300000,e+j)})}
+    else{
+      const ids=[];let pt='';
+      do{const u=new URL('https://gmail.googleapis.com/gmail/v1/users/me/messages');u.searchParams.set('q',`newer_than:${U.months}m (unsubscribe OR category:promotions OR category:social OR category:updates OR category:forums)`);u.searchParams.set('maxResults','500');if(pt)u.searchParams.set('pageToken',pt);
+        const j=await api(u.href);(j.messages||[]).forEach(m=>ids.push(m.id));pt=j.nextPageToken;prog('unsub',`Found ${ids.length.toLocaleString()} emails…`,Math.min(.15,ids.length/20000))}while(pt&&ids.length<3000);
+      await pool(ids,10,async id=>{const m=await api(`https://gmail.googleapis.com/gmail/v1/users/me/messages/${id}?format=metadata&metadataHeaders=From&metadataHeaders=List-Unsubscribe&metadataHeaders=List-Unsubscribe-Post`);
+        const hd={};(m.payload&&m.payload.headers||[]).forEach(x=>hd[x.name.toLowerCase()]=x.value);
+        addMsg(hd.from,hd['list-unsubscribe'],hd['list-unsubscribe-post'],(m.labelIds||[]).includes('UNREAD'),m.sizeEstimate||0,id)},
+        (d,n)=>prog('unsub',`Reading ${d.toLocaleString()} of ${n.toLocaleString()} emails…`,.15+d/n*.85));
+    }
+    const keep=lines(O.keep).map(k=>k.toLowerCase());
+    U.list=[...map.values()].filter(s=>s.lu&&(s.mail||s.web)).map(s=>{s.before=!!before[s.email];s.kept=keep.some(k=>(s.email+' '+s.name).toLowerCase().includes(k));s.rec=!s.kept&&(s.unread/s.ids.length>=.5||s.ids.length>=10&&s.unread/s.ids.length>=.3);return s})
+      .sort((a,b)=>(b.rec-a.rec)||(b.ids.length-a.ids.length));
+    U.list.forEach(s=>{if(s.rec)U.sel.add(s.email)});
+    U.stage='review';
+  }catch(e){U.stage='choose';if(e.message!=='auth')toast('Something went wrong: '+e.message)}
+  R.unsub();
+};
+const b64u=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+A['u-run']=async()=>{
+  const list=U.list.filter(s=>U.sel.has(s.email));if(!list.length)return;
+  const nMail=list.filter(s=>!s.oneclick&&s.mail).length,nWeb=list.filter(s=>!s.oneclick&&!s.mail).length,tn=list.reduce((a,s)=>a+s.ids.length,0);
+  const ok=await ask({title:`Unsubscribe from ${plural(list.length,'sender')}?`,
+    body:(nMail?`For ${plural(nMail,'sender')}, we'll send a short "unsubscribe" email from your Gmail, which is how they ask for it. `:'')+(nWeb?`${plural(nWeb,'sender')} need you to tap a link on their site afterwards. `:'')+(U.trash?`Their ${plural(tn,'email')} will also move to Trash, where you can get them back for 30 days.`:''),
+    yes:'Yes, unsubscribe'});
+  if(!ok)return;
+  U.stage='scan';R.unsub();prog('unsub','Unsubscribing…',0);
+  const res={ok:0,mail:0,web:[],trashed:0},log=store.get('unsubbed',{});let d=0;
+  try{
+    await pool(list,4,async s=>{let done=false;
+      if(demo){await new Promise(r=>setTimeout(r,150));done=s.oneclick||!!s.mail;if(!done)res.web.push(s);else if(!s.oneclick)res.mail++}
+      else{
+        if(s.oneclick){try{await fetch(s.web,{method:'POST',mode:'no-cors',body:new URLSearchParams({'List-Unsubscribe':'One-Click'})});done=true}catch(e){}}
+        if(!done&&s.mail){try{const to=decodeURIComponent(s.mail.slice(7).split('?')[0]);const sub=new URLSearchParams(s.mail.split('?')[1]||'').get('subject')||'Unsubscribe';
+          const raw=`To: ${to}\r\nSubject: ${sub}\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\nPlease unsubscribe me from this mailing list.\r\n`;
+          await api('https://gmail.googleapis.com/gmail/v1/users/me/messages/send',{method:'POST',body:JSON.stringify({raw:b64u(raw)})});done=true;res.mail++}catch(e){if(e.message==='auth')throw e}}
+        if(!done&&s.web&&/^https?:/i.test(s.web))res.web.push(s);
+      }
+      if(done){res.ok++;log[s.email]=Date.now()}
+    },(x,n)=>prog('unsub',`Unsubscribing ${x} of ${n}…`,x/n*(U.trash?.6:1)));
+    if(U.trash){const ids=list.flatMap(s=>s.ids);
+      for(let i=0;i<ids.length;i+=500){const ch=ids.slice(i,i+500);if(!demo)await api('https://gmail.googleapis.com/gmail/v1/users/me/messages/batchModify',{method:'POST',body:JSON.stringify({ids:ch,addLabelIds:['TRASH'],removeLabelIds:['INBOX']})});else await new Promise(r=>setTimeout(r,200));
+        res.trashed+=ch.length;prog('unsub',`Tidying ${res.trashed.toLocaleString()} of ${ids.length.toLocaleString()} emails…`,.6+.4*res.trashed/ids.length)}}
+    if(!demo)store.set('unsubbed',log);
+    U.done=res;U.stage='done';quota();
+  }catch(e){U.stage='review';if(e.message!=='auth')toast('Stopped: '+e.message)}
+  R.unsub();
+};
+{const so=A.signout;A.signout=()=>{S.stage='choose';U.stage='choose';so()}}
+
 /* start */
 acct();show(VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'home');
 }
 </script>
+<script src="game.js"></script>
 </body>
 </html>
